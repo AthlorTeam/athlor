@@ -446,13 +446,112 @@
           <div class="registration-detail">
             <span>Inscripciones desde</span><strong>15 DIC 2026</strong>
           </div>
-          <a href="#" class="button button-orange button-full"
-             id="registrationButton">
-            INSCRIPCIÓN PRÓXIMAMENTE <span>↗</span>
-          </a>
-          <small class="registration-footnote">
-            El registro y pago estarán disponibles próximamente.
-          </small>
+          
+<button
+  type="button"
+  class="button button-orange button-full"
+  id="registrationButton"
+  aria-expanded="false"
+  aria-controls="registrationForm">
+  COMENZAR INSCRIPCIÓN <span>↗</span>
+</button>
+
+<form
+  id="registrationForm"
+  class="registration-form"
+  autocomplete="on">
+
+  <div class="form-group">
+    <label for="registrationName">NOMBRE COMPLETO *</label>
+    <input
+      type="text"
+      id="registrationName"
+      name="full_name"
+      placeholder="Tu nombre completo"
+      maxlength="120"
+      autocomplete="name"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="registrationEmail">CORREO ELECTRÓNICO *</label>
+    <input
+      type="email"
+      id="registrationEmail"
+      name="email"
+      placeholder="tu@correo.com"
+      maxlength="254"
+      autocomplete="email"
+      required>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="registrationWhatsapp">WHATSAPP *</label>
+      <input
+        type="tel"
+        id="registrationWhatsapp"
+        name="whatsapp"
+        placeholder="442 123 4567"
+        maxlength="30"
+        autocomplete="tel"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="registrationAge">EDAD</label>
+      <input
+        type="number"
+        id="registrationAge"
+        name="age"
+        placeholder="Tu edad"
+        min="1"
+        max="120">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="registrationGoal">¿CUÁL ES TU OBJETIVO?</label>
+    <textarea
+      id="registrationGoal"
+      name="main_goal"
+      placeholder="Cuéntanos qué te gustaría conseguir durante el reto..."
+      maxlength="1000"></textarea>
+  </div>
+
+  <div class="honeypot" aria-hidden="true">
+    <label for="registrationWebsite">No llenar este campo</label>
+    <input
+      type="text"
+      id="registrationWebsite"
+      name="website"
+      tabindex="-1"
+      autocomplete="off">
+  </div>
+
+  <button
+    type="submit"
+    class="button button-orange form-submit">
+    ENVIAR INSCRIPCIÓN <span>↗</span>
+  </button>
+
+  <div
+    id="registrationMessage"
+    class="form-message"
+    role="status"
+    aria-live="polite">
+  </div>
+
+  <p class="form-privacy">
+    Al enviar tus datos, autorizas a ATHLOR a contactarte para dar
+    seguimiento a tu solicitud de inscripción.
+  </p>
+</form>
+
+<small class="registration-footnote">
+  Tu lugar estará sujeto a confirmación por parte del equipo ATHLOR.
+</small>
+
         </div>
       </div>
     </section>
