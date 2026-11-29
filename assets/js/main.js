@@ -1,7 +1,37 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+  // ==========================================
+  // ATHLOR - SUPABASE CONNECTION
+  // ==========================================
+
+  const supabaseUrl = window.ATHLOR_SUPABASE_URL;
+  const supabaseKey = window.ATHLOR_SUPABASE_PUBLISHABLE_KEY;
+
+  if (
+    window.supabase &&
+    window.supabase.createClient &&
+    supabaseUrl &&
+    supabaseKey &&
+    !supabaseUrl.includes("PEGA_AQUI") &&
+    !supabaseKey.includes("PEGA_AQUI")
+  ) {
+    window.athlorSupabase = window.supabase.createClient(
+      supabaseUrl,
+      supabaseKey
+    );
+
+    console.log("ATHLOR | Conexión con Supabase inicializada.");
+  } else {
+    console.warn(
+      "ATHLOR | Supabase todavía no está configurado. Revisa supabase-config.js."
+    );
+  }
+
+  // ==========================================
   // MOBILE MENU
+  // ==========================================
+
   const menuToggle = document.getElementById("menuToggle");
   const navigation = document.getElementById("navigation");
 
@@ -35,13 +65,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ==========================================
   // TEAM PHOTOS
-  // Cuando se agreguen las fotografías oficiales,
-  // los placeholders desaparecerán automáticamente.
+  // ==========================================
 
   document.querySelectorAll(".team-photo img").forEach(img => {
     const showPhoto = () => {
       img.parentElement.classList.remove("photo-pending");
+
       const placeholder = img.parentElement.querySelector(
         ".photo-placeholder"
       );
@@ -58,7 +89,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // ==========================================
   // REGISTRATION PLACEHOLDER
+  // ==========================================
 
   const registrationButton = document.getElementById(
     "registrationButton"
@@ -75,7 +108,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ==========================================
   // FAQ: ONLY ONE OPEN AT A TIME
+  // ==========================================
 
   const faqItems = document.querySelectorAll(".faq-list details");
 
@@ -91,7 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // ==========================================
   // SMOOTH INTERNAL NAVIGATION
+  // ==========================================
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", event => {
