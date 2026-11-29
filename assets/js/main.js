@@ -89,22 +89,109 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+
   // ==========================================
-  // REGISTRATION PLACEHOLDER
+  // ATHLOR - REGISTRATION FORM
   // ==========================================
 
-  const registrationButton = document.getElementById(
-    "registrationButton"
-  );
+  const registrationButton = document.getElementById("registrationButton");
+  const registrationForm = document.getElementById("registrationForm");
+  const registrationMessage = document.getElementById("registrationMessage");
 
-  if (registrationButton) {
-    registrationButton.addEventListener("click", event => {
+  if (registrationButton && registrationForm) {
+
+    // OPEN REGISTRATION FORM
+    registrationButton.addEventListener("click", () => {
+      registrationForm.classList.add("is-visible");
+      registrationButton.setAttribute("aria-expanded", "true");
+
+      registrationForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    });
+
+    // DISPLAY FORM MESSAGES
+    const showRegistrationMessage = (message, type) => {
+      if (!registrationMessage) return;
+
+      registrationMessage.textContent = message;
+      registrationMessage.className = `form-message is-visible ${type}`;
+    };
+
+    // SUBMIT REGISTRATION
+    registrationForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      alert(
-        "Las inscripciones de ATHLOR estarán disponibles próximamente. " +
-        "Inicio del reto: 16 de enero de 2027."
+      if (!window.athlorSupabase) {
+        showRegistrationMessage(
+          "No fue posible conectar con el servidor. Intenta nuevamente más tarde.",
+          "error"
+        );
+        return;
+      }
+
+      const submitButton = registrationForm.querySelector(
+        'button[type="submit"]'
       );
+
+      const formData = new FormData(registrationForm);
+
+      const registrationData = {
+        full_name: String(formData.get("full_name") || "").trim(),
+        email: String(formData.get("email") || "").trim().toLowerCase(),
+        whatsapp: String(formData.get("whatsapp") || "").trim(),
+        age: formData.get("age")
+          ? Number(formData.get("age"))
+          : null,
+        main_goal: String(formData.get("main_goal") || "").trim(),
+        website: String(formData.get("website") || "").trim()
+      };
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "ENVIANDO...";
+      }
+
+      if (registrationMessage) {
+        registrationMessage.className = "form-message";
+        registrationMessage.textContent = "";
+      }
+
+      try {
+        const { data, error } =
+          await window.athlorSupabase.functions.invoke(
+            "athlor-public-registration",
+            {
+              body: registrationData
+            }
+          );
+
+        if (error || !data || !data.success) {
+          throw new Error("Registration request failed");
+        }
+
+        showRegistrationMessage(
+          "¡Solicitud recibida! El equipo ATHLOR se pondrá en contacto contigo para continuar con tu inscripción.",
+          "success"
+        );
+
+        registrationForm.reset();
+
+      } catch (error) {
+        console.error("ATHLOR | Registration error:", error);
+
+        showRegistrationMessage(
+          "No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo nuevamente.",
+          "error"
+        );
+
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = 'ENVIAR INSCRIPCIÓN <span>↗</span>';
+        }
+      }
     });
   }
 
