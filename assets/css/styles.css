@@ -1516,3 +1516,134 @@ button {
     font-size: 22px;
   }
 }
+
+/* ==========================================
+   ATHLOR - REGISTRATION FORM
+========================================== */
+
+.registration-form {
+  display: none;
+  margin-top: 25px;
+}
+
+.registration-form.is-visible {
+  display: block;
+  animation: registration-enter .35s ease both;
+}
+
+@keyframes registration-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.registration-form .form-group {
+  margin-bottom: 18px;
+}
+
+.registration-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ccc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.registration-form input,
+.registration-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 14px;
+  background: #151515;
+  border: 1px solid rgba(255,255,255,.13);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 12px;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.registration-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.registration-form input:focus,
+.registration-form textarea:focus {
+  border-color: var(--orange);
+}
+
+.registration-form input::placeholder,
+.registration-form textarea::placeholder {
+  color: #666;
+}
+
+.registration-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.registration-form .form-submit {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--body);
+}
+
+.registration-form .form-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.registration-form .form-message {
+  display: none;
+  margin-top: 16px;
+  padding: 13px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.registration-form .form-message.is-visible {
+  display: block;
+}
+
+.registration-form .form-message.success {
+  color: #9ed9a5;
+  background: rgba(80,180,100,.09);
+  border: 1px solid rgba(80,180,100,.25);
+}
+
+.registration-form .form-message.error {
+  color: #ff9b8f;
+  background: rgba(220,70,60,.08);
+  border: 1px solid rgba(220,70,60,.25);
+}
+
+.registration-form .form-privacy {
+  margin-top: 14px;
+  color: #777;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.registration-form .honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .registration-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
