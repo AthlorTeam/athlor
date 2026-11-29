@@ -145,7 +145,8 @@ document.addEventListener("DOMContentLoaded", () => {
           ? Number(formData.get("age"))
           : null,
         main_goal: String(formData.get("main_goal") || "").trim(),
-        website: String(formData.get("website") || "").trim()
+        website: String(formData.get("website") || "").trim(),
+turnstile_token: String(formData.get("cf-turnstile-response") || "")
       };
 
       if (submitButton) {
