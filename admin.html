@@ -281,17 +281,25 @@
               .eq("auth_user_id", data.user.id)
               .single();
 
-          if (
-            profileError ||
-            !profile ||
-            profile.role !== "admin"
-          ) {
-            await client.auth.signOut();
+         if (profileError) {
+  console.error("ERROR AL CONSULTAR PERFIL:", profileError);
 
-            throw new Error(
-              "Esta cuenta no tiene permisos de administrador."
-            );
-          }
+  await client.auth.signOut();
+
+  throw new Error(
+    "Error consultando perfil: " + profileError.message
+  );
+}
+
+if (!profile || profile.role !== "admin") {
+  console.error("PERFIL RECIBIDO:", profile);
+
+  await client.auth.signOut();
+
+  throw new Error(
+    "El usuario no tiene el rol de administrador."
+  );
+}
 
           showMessage(
             "Acceso autorizado. El panel administrativo se habilitará en el siguiente paso.",
