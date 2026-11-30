@@ -1053,71 +1053,166 @@
       }
 
       function renderParticipants() {
-        const table = document.getElementById("participantsTable");
-        const search = document.getElementById("searchInput")
-          .value.trim().toLowerCase();
+  const table = document.getElementById("participantsTable");
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
 
-        const status = document.getElementById("statusFilter").value;
+  const status = document.getElementById("statusFilter").value;
 
-        const filtered = participants.filter(item => {
-          const searchable = [
-            item.full_name,
-            item.email,
-            item.whatsapp
-          ].join(" ").toLowerCase();
+  const filtered = participants.filter(item => {
+    const searchable = [
+      item.full_name,
+      item.email,
+      item.whatsapp
+    ].join(" ").toLowerCase();
 
-          const matchesSearch = searchable.includes(search);
+    const matchesSearch = searchable.includes(search);
 
-          const matchesStatus =
-            status === "all" || item.registration_status === status;
+    const matchesStatus =
+      status === "all" || item.registration_status === status;
 
-          return matchesSearch && matchesStatus;
-        });
+    return matchesSearch && matchesStatus;
+  });
 
-        document.getElementById("resultsCount").textContent =
-          filtered.length + " participantes";
+  document.getElementById("resultsCount").textContent =
+    filtered.length + " participantes";
 
-        if (!filtered.length) {
-          table.innerHTML = `
-            <tr>
-              <td colspan="6" class="table-state">
-                No se encontraron participantes.
-              </td>
-            </tr>
-          `;
-          return;
-        }
+  if (!filtered.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6" class="table-state">
+          No se encontraron participantes.
+        </td>
+      </tr>
+    `;
+    return;
+  }
 
-        table.innerHTML = filtered.map(item => `
-          <tr>
-            <td>
-              <strong>${escapeHTML(item.full_name)}</strong>
-              <small>ID: ${escapeHTML(item.id)}</small>
-            </td>
+  table.innerHTML = filtered.map(item => `
+    <tr>
+      <td>
+        <strong>${escapeHTML(item.full_name)}</strong>
+        <small>ID: ${escapeHTML(item.id)}</small>
+      </td>
 
-            <td>
-              <strong>${escapeHTML(item.email)}</strong>
-              <small>${escapeHTML(item.whatsapp)}</small>
-            </td>
+      <td>
+        <strong>${escapeHTML(item.email)}</strong>
+        <small>${escapeHTML(item.whatsapp)}</small>
+      </td>
 
-            <td>${escapeHTML(item.age ?? "—")}</td>
+      <td>${escapeHTML(item.age ?? "—")}</td>
 
-            <td>
-              <span class="status ${registrationClass(item.registration_status)}">
-                ${escapeHTML(statusLabel(item.registration_status))}
-              </span>
-            </td>
+      <td>
+        <span class="status ${registrationClass(item.registration_status)}">
+          ${escapeHTML(statusLabel(item.registration_status))}
+        </span>
+      </td>
 
-            <td>
-              <span class="status ${paymentClass(item.payment_status)}">
-                ${escapeHTML(statusLabel(item.payment_status))}
-              </span>
-            </td>
+      <td>
+        <span class="status ${paymentClass(item.payment_status)}">
+          ${escapeHTML(statusLabel(item.payment_status))}
+        </span>
+      </td>
 
-            <td>${escapeHTML(formatDate(item.created_at))}</td>
-          </tr>
-        `).join("");
-      }
+      <td>
+        ${escapeHTML(formatDate(item.created_at))}
+        <button
+          type="button"
+          class="refresh-button"
+          data-participant-id="${escapeHTML(item.id)}"
+          style="display:block;margin-top:8px">
+          VER EXPEDIENTE ↗
+        </button>
+      </td>
+    </tr>
+  `).join("");
+
+  table.querySelectorAll("[data-participant-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      const participant = participants.find(
+        item => item.id === button.dataset.participantId
+      );
+
+      if (participant) openParticipantDetail(participant);
+    });
+  });
+}
+      function detailItem(label, value) {
+  return `
+    <div class="detail-item">
+      <span>${escapeHTML(label)}</span>
+      <strong>${escapeHTML(value ?? "—")}</strong>
+    </div>
+  `;
+}
+
+function openParticipantDetail(item) {
+  document.getElementById("detailParticipantName").textContent =
+    item.full_name || "Participante";
+
+  document.getElementById("personalDetails").innerHTML = [
+    detailItem("Correo", item.email),
+    detailItem("WhatsApp", item.whatsapp),
+    detailItem("Edad", item.age ? item.age + " años" : "—"),
+    detailItem("Fecha de nacimiento", item.birth_date),
+    detailItem("Fecha de registro", formatDate(item.created_at)),
+    detailItem("ID", item.id)
+  ].join("");
+
+  document.getElementById("physicalDetails").innerHTML = [
+    detailItem("Peso", item.weight ? item.weight + " kg" : "—"),
+    detailItem("Estatura", item.height ? item.height + " cm" : "—"),
+    detailItem("Objetivo principal", item.main_goal)
+  ].join("");
+
+  document.getElementById("statusDetails").innerHTML = [
+    detailItem("Inscripción", statusLabel(item.registration_status)),
+    detailItem("Pago", statusLabel(item.payment_status)),
+    detailItem("Método de pago",
+      item.payment_method === "transfer"
+        ? "Transferencia bancaria"
+        : item.payment_method === "mercadopago"
+          ? "Mercado Pago"
+          : "—"
+    ),
+    detailItem("MyPTHub", statusLabel(item.mypthub_status)),
+    detailItem("Pago revisado", formatDate(item.payment_reviewed_at))
+  ].join("");
+
+  const fileLabels = [
+    ["Fotografía frontal", item.photo_front_path],
+    ["Fotografía de perfil", item.photo_side_path],
+    ["Fotografía de espalda", item.photo_back_path],
+    ["Comprobante de pago", item.payment_proof_path]
+  ];
+
+  document.getElementById("participantFiles").innerHTML =
+    fileLabels.map(([label, path]) => `
+      <div class="detail-file">
+        <strong>${escapeHTML(label)}</strong>
+        <span style="color:var(--muted);font-size:10px">
+          ${path ? "Archivo recibido" : "No disponible"}
+        </span>
+      </div>
+    `).join("");
+
+  document.getElementById("participantActions").innerHTML = "";
+  document.getElementById("detailMessage").className = "message";
+
+  document.getElementById("participantModal").classList.remove("hidden");
+}
+      document.getElementById("closeParticipantModal")
+  .addEventListener("click", () => {
+    document.getElementById("participantModal")
+      .classList.add("hidden");
+  });
+
+document.getElementById("participantModal")
+  .addEventListener("click", event => {
+    if (event.target.id === "participantModal") {
+      event.currentTarget.classList.add("hidden");
+    }
+  });
 
       async function loadParticipants() {
         const table = document.getElementById("participantsTable");
