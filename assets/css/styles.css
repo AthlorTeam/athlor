@@ -1672,32 +1672,26 @@ button {
   }
 }
 
-/* AJUSTE DE DISTRIBUCIÓN MYPTHUB */
+
+/* MYPTHUB - DISTRIBUCIÓN */
 
 .app-grid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   align-items: center;
   gap: 80px;
-  width: 100%;
 }
 
 .app-visual {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
 }
 
 .app-logo-card {
   width: 100%;
   max-width: 420px;
   min-height: 420px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   text-align: center;
 }
 
@@ -1706,17 +1700,14 @@ button {
   text-align: left;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   .app-grid {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
   }
 
   .app-logo-card {
     max-width: 100%;
-  }
-
-  .app-copy {
-    text-align: left;
+    min-height: 320px;
   }
 }
