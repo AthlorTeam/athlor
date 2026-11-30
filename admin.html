@@ -1286,7 +1286,7 @@ document.getElementById("participantModal")
           </tr>
         `;
 
-        const { data, error } = await client
+        const { data, error } = await window.athlorSupabase
   .from("registration_requests")
   .select(`
     id,
@@ -1310,10 +1310,6 @@ document.getElementById("participantModal")
     created_at
   `)
   .order("created_at", { ascending: false });
-          .select(
-            "id, full_name, email, whatsapp, age, registration_status, payment_status, created_at"
-          )
-          .order("created_at", { ascending: false });
 
         if (error) {
           console.error("ATHLOR PARTICIPANTS:", error);
