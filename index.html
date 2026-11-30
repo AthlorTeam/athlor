@@ -481,6 +481,7 @@
             <span>Inscripciones desde</span><strong>15 DIC 2026</strong>
           </div>
           
+
 <button
   type="button"
   class="button button-orange button-full"
@@ -494,6 +495,8 @@
   id="registrationForm"
   class="registration-form"
   autocomplete="on">
+
+  <h3>01 / TUS DATOS</h3>
 
   <div class="form-group">
     <label for="registrationName">NOMBRE COMPLETO *</label>
@@ -533,14 +536,52 @@
     </div>
 
     <div class="form-group">
-      <label for="registrationAge">EDAD</label>
+      <label for="registrationAge">EDAD *</label>
       <input
         type="number"
         id="registrationAge"
         name="age"
         placeholder="Tu edad"
-        min="1"
-        max="120">
+        min="18"
+        max="100"
+        required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="registrationBirthDate">FECHA DE NACIMIENTO *</label>
+    <input
+      type="date"
+      id="registrationBirthDate"
+      name="birth_date"
+      required>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="registrationWeight">PESO ACTUAL (KG) *</label>
+      <input
+        type="number"
+        id="registrationWeight"
+        name="weight"
+        placeholder="Ej. 75.5"
+        min="20"
+        max="300"
+        step="0.1"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="registrationHeight">ALTURA (CM) *</label>
+      <input
+        type="number"
+        id="registrationHeight"
+        name="height"
+        placeholder="Ej. 175"
+        min="100"
+        max="250"
+        step="0.1"
+        required>
     </div>
   </div>
 
@@ -553,6 +594,87 @@
       maxlength="1000"></textarea>
   </div>
 
+  <h3>02 / FOTOGRAFÍAS INICIALES</h3>
+
+  <p class="form-privacy">
+    Sube tres fotografías actuales para que nuestro equipo pueda
+    conocer tu punto de partida. Por favor, tómate las fotos
+    en ayunas, recién levantado y antes de consumir alimentos o bebidas.
+    Procura utilizar la misma iluminación y ropa en las tres fotografías.
+  </p>
+
+  <p class="form-privacy">
+    IMPORTANTE: una vez que tu cuenta sea dada de alta, también
+    tendrás que cargar estas fotografías dentro de la aplicación MyPTHub.
+  </p>
+
+  <div class="form-group">
+    <label for="registrationPhotoFront">FOTOGRAFÍA DE FRENTE *</label>
+    <input
+      type="file"
+      id="registrationPhotoFront"
+      name="photo_front"
+      accept="image/jpeg,image/png,image/webp"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="registrationPhotoSide">FOTOGRAFÍA DE PERFIL / LADO *</label>
+    <input
+      type="file"
+      id="registrationPhotoSide"
+      name="photo_side"
+      accept="image/jpeg,image/png,image/webp"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="registrationPhotoBack">FOTOGRAFÍA DE ESPALDA *</label>
+    <input
+      type="file"
+      id="registrationPhotoBack"
+      name="photo_back"
+      accept="image/jpeg,image/png,image/webp"
+      required>
+  </div>
+
+  <h3>03 / MÉTODO DE PAGO</h3>
+
+  <div class="form-group">
+    <label for="registrationPaymentMethod">¿CÓMO REALIZARÁS TU PAGO? *</label>
+    <select
+      id="registrationPaymentMethod"
+      name="payment_method"
+      required>
+      <option value="">Selecciona una opción</option>
+      <option value="transfer">Transferencia bancaria</option>
+      <option value="mercadopago">Mercado Pago (tarjeta)</option>
+    </select>
+  </div>
+
+  <p class="form-privacy">
+    Recomendamos realizar tu pago mediante transferencia bancaria,
+    ya que nos permite validar tu inscripción y agilizar tu alta
+    en MyPTHub.
+  </p>
+
+  <p class="form-privacy">
+    ¿Prefieres pagar con tarjeta? También podrás hacerlo mediante
+    Mercado Pago. Los datos bancarios y el enlace de pago estarán
+    disponibles aquí una vez que se configuren.
+  </p>
+
+  <div class="form-group">
+    <label for="registrationPaymentProof">COMPROBANTE DE PAGO *</label>
+    <input
+      type="file"
+      id="registrationPaymentProof"
+      name="payment_proof"
+      accept="image/jpeg,image/png,image/webp,application/pdf"
+      required>
+    <small>Formatos permitidos: JPG, PNG, WEBP o PDF.</small>
+  </div>
+
   <div class="honeypot" aria-hidden="true">
     <label for="registrationWebsite">No llenar este campo</label>
     <input
@@ -562,13 +684,15 @@
       tabindex="-1"
       autocomplete="off">
   </div>
-<div class="form-group turnstile-container">
-  <div
-    class="cf-turnstile"
-    data-sitekey="0x4AAAAAAGY5EYVxt4fM-tPP"
-    data-theme="dark">
+
+  <div class="form-group turnstile-container">
+    <div
+      class="cf-turnstile"
+      data-sitekey="0x4AAAAAAGY5EYVxt4fM-tPP"
+      data-theme="dark">
+    </div>
   </div>
-</div>
+
   <button
     type="submit"
     class="button button-orange form-submit">
@@ -584,13 +708,16 @@
 
   <p class="form-privacy">
     Al enviar tus datos, autorizas a ATHLOR a contactarte para dar
-    seguimiento a tu solicitud de inscripción.
+    seguimiento a tu solicitud de inscripción y gestionar tu proceso
+    de entrenamiento.
   </p>
 </form>
 
 <small class="registration-footnote">
-  Tu lugar estará sujeto a confirmación por parte del equipo ATHLOR.
+  Tu lugar estará sujeto a la validación de tus datos y comprobante
+  de pago por parte del equipo ATHLOR.
 </small>
+
 
         </div>
       </div>
