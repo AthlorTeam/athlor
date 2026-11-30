@@ -832,7 +832,7 @@
 
         <section class="stats-grid">
 
-         <article class="stat-card orange stat-clickable" data-filter="all">
+         <article class="stat-card orange stat-clickable" data-filter="all_registered">
             <div class="stat-label">Participantes registrados</div>
             <div class="stat-value" id="totalParticipants">—</div>
             <div class="stat-note">Solicitudes recibidas</div>
@@ -844,7 +844,7 @@
             <div class="stat-note">Por revisar</div>
           </article>
 
-          <article class="stat-card green stat-clickable" data-filter="all">
+          <article class="stat-card green stat-clickable" data-filter="all_paid">
             <div class="stat-label">Pagos confirmados</div>
             <div class="stat-value" id="paidRegistrations">—</div>
             <div class="stat-note">Pagos registrados</div>
@@ -897,6 +897,8 @@
             
 <select id="statusFilter">
   <option value="all">Todos los participantes</option>
+  <option value="all_paid">Todos los pagos confirmados</option>
+<option value="all_registered">Todos los registrados</option>
   <option value="registration_pending">Inscripciones pendientes</option>
   <option value="payment_pending">Pagos pendientes</option>
   <option value="approved_without_mypthub">Aprobados sin MyPTHub</option>
