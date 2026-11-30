@@ -90,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
+ 
   // ==========================================
   // ATHLOR - REGISTRATION FORM
   // ==========================================
@@ -100,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (registrationButton && registrationForm) {
 
-    // OPEN REGISTRATION FORM
     registrationButton.addEventListener("click", () => {
       registrationForm.classList.add("is-visible");
       registrationButton.setAttribute("aria-expanded", "true");
@@ -111,7 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // DISPLAY FORM MESSAGES
     const showRegistrationMessage = (message, type) => {
       if (!registrationMessage) return;
 
@@ -119,7 +118,6 @@ document.addEventListener("DOMContentLoaded", () => {
       registrationMessage.className = `form-message is-visible ${type}`;
     };
 
-    // SUBMIT REGISTRATION
     registrationForm.addEventListener("submit", async event => {
       event.preventDefault();
 
@@ -137,18 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const formData = new FormData(registrationForm);
 
-      const registrationData = {
-        full_name: String(formData.get("full_name") || "").trim(),
-        email: String(formData.get("email") || "").trim().toLowerCase(),
-        whatsapp: String(formData.get("whatsapp") || "").trim(),
-        age: formData.get("age")
-          ? Number(formData.get("age"))
-          : null,
-        main_goal: String(formData.get("main_goal") || "").trim(),
-        website: String(formData.get("website") || "").trim(),
-turnstile_token: String(formData.get("cf-turnstile-response") || "")
-      };
-
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.textContent = "ENVIANDO...";
@@ -160,30 +146,61 @@ turnstile_token: String(formData.get("cf-turnstile-response") || "")
       }
 
       try {
+        const requiredFiles = [
+          "photo_front",
+          "photo_side",
+          "photo_back",
+          "payment_proof"
+        ];
+
+        for (const field of requiredFiles) {
+          const file = formData.get(field);
+
+          if (!(file instanceof File) || file.size === 0) {
+            throw new Error("Falta uno de los archivos obligatorios.");
+          }
+        }
+
+        const maxFileSize = 10 * 1024 * 1024;
+
+        for (const field of requiredFiles) {
+          const file = formData.get(field);
+
+          if (file.size > maxFileSize) {
+            throw new Error("Cada archivo debe pesar máximo 10 MB.");
+          }
+        }
+
         const { data, error } =
           await window.athlorSupabase.functions.invoke(
             "athlor-public-registration",
             {
-              body: registrationData
+              body: formData
             }
           );
 
         if (error || !data || !data.success) {
-          throw new Error("Registration request failed");
+          throw new Error(
+            data?.error || "No fue posible completar la inscripción."
+          );
         }
 
         showRegistrationMessage(
-          "¡Solicitud recibida! El equipo ATHLOR se pondrá en contacto contigo para continuar con tu inscripción.",
+          "¡Solicitud recibida! Tus datos y archivos fueron enviados correctamente. El equipo ATHLOR revisará tu información y comprobante de pago.",
           "success"
         );
 
         registrationForm.reset();
 
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+
       } catch (error) {
         console.error("ATHLOR | Registration error:", error);
 
         showRegistrationMessage(
-          "No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo nuevamente.",
+          error.message || "No pudimos enviar tu solicitud. Inténtalo nuevamente.",
           "error"
         );
 
@@ -195,6 +212,7 @@ turnstile_token: String(formData.get("cf-turnstile-response") || "")
       }
     });
   }
+
 
   // ==========================================
   // FAQ: ONLY ONE OPEN AT A TIME
