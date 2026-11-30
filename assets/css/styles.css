@@ -847,22 +847,7 @@ button {
   gap: 80px;
 }
 
-
-/* APP */
-
-.app-section {
-  background: #1a1a1a;
-  padding: 100px 0;
-}
-
-.app-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  align-items: center;
-  gap: 80px;
-}
-
-.app-placeholder {
+.app-logo-card {
   min-height: 370px;
   background: linear-gradient(145deg, #282828, #151515);
   border: 1px solid var(--border);
@@ -874,7 +859,7 @@ button {
   padding: 35px;
 }
 
-.app-placeholder > span {
+.app-logo-card > span {
   color: var(--gold);
   font-size: 10px;
   letter-spacing: 2px;
@@ -888,60 +873,16 @@ button {
   margin: 10px 0;
 }
 
-.app-placeholder strong {
+.app-logo-card strong {
   font-family: var(--heading);
   font-size: 38px;
 }
 
-.app-placeholder small {
+.app-logo-card small {
   color: #777;
   font-size: 9px;
   letter-spacing: 1px;
   text-align: center;
-}
-
-.app-copy h2 {
-  font-family: var(--heading);
-  font-size: clamp(50px, 6vw, 75px);
-  line-height: .92;
-  margin-top: 25px;
-}
-
-.app-copy > p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-  margin-top: 25px;
-}
-
-.app-steps {
-  margin-top: 25px;
-}
-
-.app-steps div {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border);
-  color: #ccc;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.app-steps span {
-  color: var(--orange);
-  font-weight: 800;
-  margin-right: 15px;
-}
-
-
-.app-placeholder strong {
-  font-family: var(--heading);
-  font-size: 38px;
-}
-
-.app-placeholder small {
-  color: #777;
-  font-size: 9px;
-  letter-spacing: 1px;
 }
 
 .app-copy h2 {
