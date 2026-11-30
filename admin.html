@@ -1072,8 +1072,40 @@
 
     const matchesSearch = searchable.includes(search);
 
-    const matchesStatus =
-      status === "all" || item.registration_status === status;
+    let matchesStatus = true;
+
+switch (status) {
+  case "registration_pending":
+    matchesStatus = item.registration_status === "pending";
+    break;
+
+  case "payment_pending":
+    matchesStatus = ["pending", "unpaid"].includes(item.payment_status);
+    break;
+
+  case "approved_without_mypthub":
+    matchesStatus =
+      item.registration_status === "approved" &&
+      ["paid", "confirmed"].includes(item.payment_status) &&
+      item.mypthub_status !== "created";
+    break;
+
+  case "complete":
+    matchesStatus =
+      item.registration_status === "approved" &&
+      ["paid", "confirmed"].includes(item.payment_status) &&
+      item.mypthub_status === "created";
+    break;
+
+  case "rejected":
+    matchesStatus =
+      item.registration_status === "rejected" ||
+      item.payment_status === "rejected";
+    break;
+
+  default:
+    matchesStatus = true;
+}
 
     return matchesSearch && matchesStatus;
   });
