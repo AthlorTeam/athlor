@@ -833,7 +833,24 @@
             <div class="stat-value" id="pendingPayments">—</div>
             <div class="stat-note">Por confirmar</div>
           </article>
+          
+<article class="stat-card yellow">
+  <div class="stat-label">Aprobados sin MyPTHub</div>
+  <div class="stat-value" id="approvedWithoutMyPTHub">—</div>
+  <div class="stat-note">Pendientes de crear cuenta</div>
+</article>
 
+<article class="stat-card green">
+  <div class="stat-label">Participantes completos</div>
+  <div class="stat-value" id="completeParticipants">—</div>
+  <div class="stat-note">Inscripción y cuenta activas</div>
+</article>
+
+<article class="stat-card">
+  <div class="stat-label">Inscripciones rechazadas</div>
+  <div class="stat-value" id="rejectedRegistrations">—</div>
+  <div class="stat-note">Pagos o solicitudes rechazados</div>
+</article>
         </section>
 
         <section class="section-card">
@@ -1036,25 +1053,54 @@
       }
 
       function updateStats() {
-        const total = participants.length;
+  const total = participants.length;
 
-        const pending = participants.filter(
-          item => item.registration_status === "pending"
-        ).length;
+  const pending = participants.filter(
+    item => item.registration_status === "pending"
+  ).length;
 
-        const paid = participants.filter(
-          item => ["paid", "confirmed"].includes(item.payment_status)
-        ).length;
+  const paid = participants.filter(
+    item => ["paid", "confirmed"].includes(item.payment_status)
+  ).length;
 
-        const unpaid = participants.filter(
-          item => ["pending", "unpaid"].includes(item.payment_status)
-        ).length;
+  const unpaid = participants.filter(
+    item => ["pending", "unpaid"].includes(item.payment_status)
+  ).length;
 
-        document.getElementById("totalParticipants").textContent = total;
-        document.getElementById("pendingRegistrations").textContent = pending;
-        document.getElementById("paidRegistrations").textContent = paid;
-        document.getElementById("pendingPayments").textContent = unpaid;
-      }
+  const approvedWithoutMyPTHub = participants.filter(
+    item =>
+      item.registration_status === "approved" &&
+      ["paid", "confirmed"].includes(item.payment_status) &&
+      item.mypthub_status !== "created"
+  ).length;
+
+  const complete = participants.filter(
+    item =>
+      item.registration_status === "approved" &&
+      ["paid", "confirmed"].includes(item.payment_status) &&
+      item.mypthub_status === "created"
+  ).length;
+
+  const rejected = participants.filter(
+    item =>
+      item.registration_status === "rejected" ||
+      item.payment_status === "rejected"
+  ).length;
+
+  document.getElementById("totalParticipants").textContent = total;
+  document.getElementById("pendingRegistrations").textContent = pending;
+  document.getElementById("paidRegistrations").textContent = paid;
+  document.getElementById("pendingPayments").textContent = unpaid;
+
+  document.getElementById("approvedWithoutMyPTHub").textContent =
+    approvedWithoutMyPTHub;
+
+  document.getElementById("completeParticipants").textContent =
+    complete;
+
+  document.getElementById("rejectedRegistrations").textContent =
+    rejected;
+}
 
       function renderParticipants() {
   const table = document.getElementById("participantsTable");
