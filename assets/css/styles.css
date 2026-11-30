@@ -917,6 +917,30 @@ button {
   margin-right: 15px;
 }
 
+.app-download-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.app-download-links a {
+  padding: 12px 20px;
+  border: 1px solid var(--orange);
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .3s ease;
+}
+
+.app-download-links a:hover {
+  background: var(--orange);
+  color: #111;
+}
+
 /* TRANSFORMATIONS */
 
 .transformations-section {
