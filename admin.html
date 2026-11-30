@@ -1172,7 +1172,13 @@ switch (status) {
       item.registration_status === "rejected" ||
       item.payment_status === "rejected";
     break;
+case "all_paid":
+  matchesStatus = ["paid", "confirmed"].includes(item.payment_status);
+  break;
 
+case "all_registered":
+  matchesStatus = true;
+  break;
   default:
     matchesStatus = true;
 }
