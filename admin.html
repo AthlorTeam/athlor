@@ -343,7 +343,29 @@
     .stat-card.green { border-top: 2px solid var(--green); }
     .stat-card.yellow { border-top: 2px solid var(--yellow); }
     .stat-card.blue { border-top: 2px solid #75a9dc; }
+/* TARJETAS INTERACTIVAS */
 
+.stat-clickable {
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.stat-clickable:hover {
+  background: #222;
+  transform: translateY(-3px);
+  border-color: var(--orange);
+}
+
+.stat-clickable.active {
+  border: 1px solid var(--orange);
+  border-top: 3px solid var(--orange);
+  background: #292019;
+}
+
+.stat-clickable:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
     .section-card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -810,43 +832,43 @@
 
         <section class="stats-grid">
 
-          <article class="stat-card orange">
+         <article class="stat-card orange stat-clickable" data-filter="all">
             <div class="stat-label">Participantes registrados</div>
             <div class="stat-value" id="totalParticipants">—</div>
             <div class="stat-note">Solicitudes recibidas</div>
           </article>
 
-          <article class="stat-card yellow">
+         <article class="stat-card yellow stat-clickable" data-filter="registration_pending">
             <div class="stat-label">Inscripciones pendientes</div>
             <div class="stat-value" id="pendingRegistrations">—</div>
             <div class="stat-note">Por revisar</div>
           </article>
 
-          <article class="stat-card green">
+          <article class="stat-card green stat-clickable" data-filter="all">
             <div class="stat-label">Pagos confirmados</div>
             <div class="stat-value" id="paidRegistrations">—</div>
             <div class="stat-note">Pagos registrados</div>
           </article>
 
-          <article class="stat-card blue">
+          <article class="stat-card blue stat-clickable" data-filter="payment_pending">
             <div class="stat-label">Pagos pendientes</div>
             <div class="stat-value" id="pendingPayments">—</div>
             <div class="stat-note">Por confirmar</div>
           </article>
           
-<article class="stat-card yellow">
+<article class="stat-card yellow stat-clickable" data-filter="approved_without_mypthub">
   <div class="stat-label">Aprobados sin MyPTHub</div>
   <div class="stat-value" id="approvedWithoutMyPTHub">—</div>
   <div class="stat-note">Pendientes de crear cuenta</div>
 </article>
 
-<article class="stat-card green">
+<article class="stat-card green stat-clickable" data-filter="complete">
   <div class="stat-label">Participantes completos</div>
   <div class="stat-value" id="completeParticipants">—</div>
   <div class="stat-note">Inscripción y cuenta activas</div>
 </article>
 
-<article class="stat-card">
+<article class="stat-card stat-clickable" data-filter="rejected">
   <div class="stat-label">Inscripciones rechazadas</div>
   <div class="stat-value" id="rejectedRegistrations">—</div>
   <div class="stat-note">Pagos o solicitudes rechazados</div>
@@ -1669,6 +1691,28 @@ document.getElementById("participantModal")
         "change",
         renderParticipants
       );
+      // TARJETAS INTERACTIVAS DEL DASHBOARD
+
+document.querySelectorAll(".stat-clickable").forEach(card => {
+  card.addEventListener("click", () => {
+    const filter = card.dataset.filter;
+
+    document.getElementById("statusFilter").value = filter;
+
+    document.querySelectorAll(".stat-clickable").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    card.classList.add("active");
+
+    renderParticipants();
+
+    document.querySelector(".section-card").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+});
 
       // Recuperar una sesión existente después de recargar la página.
       try {
