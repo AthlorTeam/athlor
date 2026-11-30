@@ -1687,10 +1687,22 @@ document.getElementById("participantModal")
         renderParticipants
       );
 
-      document.getElementById("statusFilter").addEventListener(
-        "change",
-        renderParticipants
+     document.getElementById("statusFilter").addEventListener(
+  "change",
+  () => {
+    const selectedFilter =
+      document.getElementById("statusFilter").value;
+
+    document.querySelectorAll(".stat-clickable").forEach(card => {
+      card.classList.toggle(
+        "active",
+        card.dataset.filter === selectedFilter
       );
+    });
+
+    renderParticipants();
+  }
+);
       // TARJETAS INTERACTIVAS DEL DASHBOARD
 
 document.querySelectorAll(".stat-clickable").forEach(card => {
