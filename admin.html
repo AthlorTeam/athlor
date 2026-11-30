@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>ATHLOR | Administración</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #101010;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .admin-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .brand h1 span { color: #f47721; }
+
+    .brand p {
+      margin-top: 5px;
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .login-card {
+      padding: 35px;
+      background: #181818;
+      border: 1px solid #303030;
+    }
+
+    .eyebrow {
+      color: #f47721;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      margin: 12px 0 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 38px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .description {
+      margin-bottom: 28px;
+      color: #999;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .field { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      color: #ccc;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 100%;
+      height: 49px;
+      padding: 0 14px;
+      background: #101010;
+      border: 1px solid #383838;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus { border-color: #f47721; }
+
+    button {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 8px;
+      border: 0;
+      background: #f47721;
+      color: #101010;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .message.visible { display: block; }
+
+    .message.error {
+      color: #ffaaa0;
+      background: #351c1c;
+      border: 1px solid #673333;
+    }
+
+    .message.success {
+      color: #a5dda9;
+      background: #19301d;
+      border: 1px solid #315a38;
+    }
+
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #666;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 25px; }
+      .brand h1 { font-size: 46px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="admin-container">
+
+    <header class="brand">
+      <h1>ATHLOR<span>.</span></h1>
+      <p>ADMINISTRATION PORTAL</p>
+    </header>
+
+    <section class="login-card">
+      <span class="eyebrow">CONTROL CENTER / 01</span>
+      <h2>ACCESO<br>ADMINISTRATIVO</h2>
+
+      <p class="description">
+        Ingresa con tu cuenta autorizada para administrar
+        el Reto ATHLOR 90 Días.
+      </p>
+
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminEmail">CORREO ELECTRÓNICO</label>
+          <input
+            type="email"
+            id="adminEmail"
+            autocomplete="username"
+            placeholder="admin@athlor.com"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="adminPassword">CONTRASEÑA</label>
+          <input
+            type="password"
+            id="adminPassword"
+            autocomplete="current-password"
+            placeholder="Tu contraseña"
+            required>
+        </div>
+
+        <button type="submit" id="loginButton">
+          INICIAR SESIÓN ↗
+        </button>
+
+        <div
+          id="loginMessage"
+          class="message"
+          role="status"
+          aria-live="polite">
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      ATHLOR © 2026 · RETO 90 DÍAS
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("adminLoginForm");
+      const button = document.getElementById("loginButton");
+      const message = document.getElementById("loginMessage");
+
+      if (
+        !window.supabase ||
+        !window.ATHLOR_SUPABASE_URL ||
+        !window.ATHLOR_SUPABASE_PUBLISHABLE_KEY
+      ) {
+        message.textContent = "No fue posible inicializar la conexión.";
+        message.className = "message visible error";
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        window.ATHLOR_SUPABASE_URL,
+        window.ATHLOR_SUPABASE_PUBLISHABLE_KEY
+      );
+
+      const showMessage = (text, type) => {
+        message.textContent = text;
+        message.className = "message visible " + type;
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        button.disabled = true;
+        button.textContent = "VERIFICANDO...";
+
+        message.className = "message";
+        message.textContent = "";
+
+        const email = document
+          .getElementById("adminEmail")
+          .value.trim();
+
+        const password = document
+          .getElementById("adminPassword")
+          .value;
+
+        try {
+          const { data, error } =
+            await client.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) throw error;
+
+          const { data: profile, error: profileError } =
+            await client
+              .from("user_profiles")
+              .select("role, full_name")
+              .eq("auth_user_id", data.user.id)
+              .single();
+
+          if (
+            profileError ||
+            !profile ||
+            profile.role !== "admin"
+          ) {
+            await client.auth.signOut();
+
+            throw new Error(
+              "Esta cuenta no tiene permisos de administrador."
+            );
+          }
+
+          showMessage(
+            "Acceso autorizado. El panel administrativo se habilitará en el siguiente paso.",
+            "success"
+          );
+
+        } catch (error) {
+          console.error("ATHLOR ADMIN:", error);
+
+          showMessage(
+            error.message || "No fue posible iniciar sesión.",
+            "error"
+          );
+
+        } finally {
+          button.disabled = false;
+          button.textContent = "INICIAR SESIÓN ↗";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
