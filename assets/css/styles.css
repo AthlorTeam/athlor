@@ -864,14 +864,12 @@ button {
   letter-spacing: 2px;
 }
 
-.app-icon {
-  width: 80px;
-  height: 80px;
-  border: 1px solid var(--orange);
-  display: grid;
-  place-items: center;
-  color: var(--orange);
-  font-size: 45px;
+.app-logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  margin: 5px 0;
 }
 
 .app-placeholder strong {
