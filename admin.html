@@ -855,12 +855,16 @@
               id="searchInput"
               placeholder="Buscar por nombre, correo o WhatsApp...">
 
-            <select id="statusFilter">
-              <option value="all">Todos los estados</option>
-              <option value="pending">Pendientes</option>
-              <option value="approved">Aprobados</option>
-              <option value="rejected">Rechazados</option>
-            </select>
+            
+<select id="statusFilter">
+  <option value="all">Todos los participantes</option>
+  <option value="registration_pending">Inscripciones pendientes</option>
+  <option value="payment_pending">Pagos pendientes</option>
+  <option value="approved_without_mypthub">Aprobados sin MyPTHub</option>
+  <option value="complete">Participantes completos</option>
+  <option value="rejected">Inscripciones rechazadas</option>
+</select>
+
           </div>
 
           <div class="table-wrap">
