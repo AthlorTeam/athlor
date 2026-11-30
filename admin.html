@@ -1146,6 +1146,53 @@
   `;
 }
 
+
+async function updateParticipant(id, updates, successMessage) {
+  const detailMessage = document.getElementById("detailMessage");
+  const actionContainer = document.getElementById("participantActions");
+
+  actionContainer.querySelectorAll("button").forEach(button => {
+    button.disabled = true;
+  });
+
+  try {
+    const { error } = await client
+      .from("registration_requests")
+      .update(updates)
+      .eq("id", id);
+
+    if (error) throw error;
+
+    detailMessage.textContent = successMessage;
+    detailMessage.className = "message visible success";
+
+    await loadParticipants();
+
+    const updatedParticipant = participants.find(
+      participant => participant.id === id
+    );
+
+    if (updatedParticipant) {
+      await openParticipantDetail(updatedParticipant);
+      const updatedMessage = document.getElementById("detailMessage");
+      updatedMessage.textContent = successMessage;
+      updatedMessage.className = "message visible success";
+    }
+
+  } catch (error) {
+    console.error("ATHLOR UPDATE:", error);
+
+    detailMessage.textContent =
+      "No fue posible actualizar el registro: " + error.message;
+
+    detailMessage.className = "message visible error";
+
+    actionContainer.querySelectorAll("button").forEach(button => {
+      button.disabled = false;
+    });
+  }
+}
+
 async function openParticipantDetail(item) {
   const modal = document.getElementById("participantModal");
   const filesContainer = document.getElementById("participantFiles");
@@ -1180,12 +1227,108 @@ async function openParticipantDetail(item) {
           ? "Mercado Pago"
           : "—"
     ),
-    detailItem("MyPTHub", statusLabel(item.mypthub_status)),
+    detailItem(
+      "MyPTHub",
+      item.mypthub_status === "created"
+        ? "Cuenta creada"
+        : "Pendiente"
+    ),
     detailItem("Pago revisado", formatDate(item.payment_reviewed_at))
   ].join("");
 
-  document.getElementById("participantActions").innerHTML = "";
+  const actions = document.getElementById("participantActions");
+  actions.innerHTML = "";
+
   detailMessage.className = "message";
+
+  // APROBAR PAGO
+  if (
+    item.payment_status !== "paid" &&
+    item.payment_status !== "confirmed"
+  ) {
+    const approveButton = document.createElement("button");
+    approveButton.type = "button";
+    approveButton.className = "action-approve";
+    approveButton.textContent = "APROBAR PAGO";
+
+    approveButton.addEventListener("click", () => {
+      if (!confirm("¿Confirmas que el pago de este participante fue recibido?")) {
+        return;
+      }
+
+      updateParticipant(
+        item.id,
+        {
+          payment_status: "paid",
+          registration_status: "approved",
+          payment_reviewed_at: new Date().toISOString()
+        },
+        "Pago aprobado e inscripción confirmada correctamente."
+      );
+    });
+
+    actions.appendChild(approveButton);
+  }
+
+  // RECHAZAR PAGO
+  if (
+    item.payment_status !== "rejected" &&
+    item.registration_status !== "rejected"
+  ) {
+    const rejectButton = document.createElement("button");
+    rejectButton.type = "button";
+    rejectButton.className = "action-reject";
+    rejectButton.textContent = "RECHAZAR PAGO";
+
+    rejectButton.addEventListener("click", () => {
+      if (!confirm("¿Estás seguro de que deseas rechazar este pago?")) {
+        return;
+      }
+
+      updateParticipant(
+        item.id,
+        {
+          payment_status: "rejected",
+          registration_status: "rejected",
+          payment_reviewed_at: new Date().toISOString()
+        },
+        "El pago y la inscripción fueron marcados como rechazados."
+      );
+    });
+
+    actions.appendChild(rejectButton);
+  }
+
+  // ESTADO MYPTHUB
+  const mypthubButton = document.createElement("button");
+  mypthubButton.type = "button";
+  mypthubButton.className = "action-neutral";
+
+  const mypthubCreated = item.mypthub_status === "created";
+
+  mypthubButton.textContent = mypthubCreated
+    ? "MARCAR MYPTHUB PENDIENTE"
+    : "MARCAR MYPTHUB CREADO";
+
+  mypthubButton.addEventListener("click", () => {
+    const newStatus = mypthubCreated ? "pending" : "created";
+
+    const confirmation = mypthubCreated
+      ? "¿Quieres regresar el estado de MyPTHub a pendiente?"
+      : "¿Confirmas que ya creaste la cuenta de MyPTHub para este participante?";
+
+    if (!confirm(confirmation)) return;
+
+    updateParticipant(
+      item.id,
+      { mypthub_status: newStatus },
+      mypthubCreated
+        ? "El estado de MyPTHub volvió a pendiente."
+        : "El participante fue marcado como creado en MyPTHub."
+    );
+  });
+
+  actions.appendChild(mypthubButton);
 
   filesContainer.innerHTML = `
     <div class="table-state">Generando accesos seguros a los archivos...</div>
@@ -1262,6 +1405,7 @@ async function openParticipantDetail(item) {
 
   filesContainer.innerHTML = fileResults.join("");
 }
+
       document.getElementById("closeParticipantModal")
   .addEventListener("click", () => {
     document.getElementById("participantModal")
