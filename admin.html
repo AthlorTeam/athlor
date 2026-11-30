@@ -5,27 +5,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101010">
-  <title>ATHLOR | Administración</title>
+  <title>ATHLOR | Admin Dashboard</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #101010;
+      --panel: #181818;
+      --panel2: #202020;
+      --border: #303030;
+      --orange: #f47721;
+      --white: #fff;
+      --muted: #929292;
+      --green: #65c98a;
+      --red: #f07878;
+      --yellow: #e7bd65;
+    }
+
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      background: #101010;
-      color: #fff;
+      background: var(--bg);
+      color: var(--white);
       font-family: 'DM Sans', sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .hidden { display: none !important; }
+
+    /* LOGIN */
+
+    #loginScreen {
+      min-height: 100vh;
       display: grid;
       place-items: center;
       padding: 24px;
     }
 
-    .admin-container {
+    .login-container {
       width: 100%;
       max-width: 440px;
     }
@@ -43,92 +67,88 @@
       letter-spacing: 3px;
     }
 
-    .brand h1 span { color: #f47721; }
+    .brand h1 span { color: var(--orange); }
 
     .brand p {
-      margin-top: 5px;
-      color: #888;
+      color: var(--muted);
       font-size: 10px;
       letter-spacing: 3px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .login-card {
       padding: 35px;
-      background: #181818;
-      border: 1px solid #303030;
+      background: var(--panel);
+      border: 1px solid var(--border);
     }
 
     .eyebrow {
-      color: #f47721;
+      color: var(--orange);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 2px;
     }
 
-    h2 {
-      margin: 12px 0 8px;
+    .login-card h2 {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 38px;
       line-height: 1;
-      text-transform: uppercase;
+      margin: 12px 0;
     }
 
     .description {
-      margin-bottom: 28px;
-      color: #999;
+      color: var(--muted);
       font-size: 12px;
       line-height: 1.7;
+      margin-bottom: 28px;
     }
 
-    .field { margin-bottom: 20px; }
+    .field { margin-bottom: 18px; }
 
     label {
       display: block;
-      margin-bottom: 9px;
       color: #ccc;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1px;
+      margin-bottom: 9px;
     }
 
-    input {
+    input, select {
       width: 100%;
-      height: 49px;
-      padding: 0 14px;
-      background: #101010;
-      border: 1px solid #383838;
-      color: #fff;
-      font-family: inherit;
-      font-size: 13px;
+      height: 46px;
+      padding: 0 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: white;
       outline: none;
+      border-radius: 2px;
     }
 
-    input:focus { border-color: #f47721; }
+    input:focus, select:focus {
+      border-color: var(--orange);
+    }
 
-    button {
+    .primary-button {
       width: 100%;
-      min-height: 50px;
-      margin-top: 8px;
+      min-height: 49px;
       border: 0;
-      background: #f47721;
+      background: var(--orange);
       color: #101010;
-      font-family: inherit;
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 1px;
-      cursor: pointer;
     }
 
-    button:disabled {
+    .primary-button:disabled {
       opacity: .5;
-      cursor: not-allowed;
+      cursor: wait;
     }
 
     .message {
       display: none;
-      margin-top: 18px;
-      padding: 13px;
+      margin-top: 15px;
+      padding: 12px;
       font-size: 11px;
       line-height: 1.6;
     }
@@ -147,94 +167,601 @@
       border: 1px solid #315a38;
     }
 
-    .footer {
-      margin-top: 25px;
-      text-align: center;
+    /* DASHBOARD */
+
+    #dashboard {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 76px;
+      padding: 0 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: #141414;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 33px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .top-logo span { color: var(--orange); }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .admin-identity {
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .admin-identity strong {
+      color: white;
+      display: block;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .logout-button {
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logout-button:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      min-height: calc(100vh - 76px);
+    }
+
+    .sidebar {
+      padding: 30px 18px;
+      background: #141414;
+      border-right: 1px solid var(--border);
+    }
+
+    .side-label {
+      margin: 0 0 13px 10px;
       color: #666;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 12px;
+      margin-bottom: 5px;
+      color: #aaa;
+      font-size: 11px;
+      font-weight: 700;
+      border-left: 2px solid transparent;
+    }
+
+    .nav-item.active {
+      background: #25201b;
+      color: var(--orange);
+      border-left-color: var(--orange);
+    }
+
+    .nav-item .nav-number {
+      color: #666;
+      font-size: 9px;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 38px;
+    }
+
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+      margin: 5px 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 43px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .page-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .date-label {
+      color: #777;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .stat-label {
+      color: #999;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      margin: 15px 0 5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 39px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-note {
+      color: #777;
+      font-size: 10px;
+    }
+
+    .stat-card.orange { border-top: 2px solid var(--orange); }
+    .stat-card.green { border-top: 2px solid var(--green); }
+    .stat-card.yellow { border-top: 2px solid var(--yellow); }
+    .stat-card.blue { border-top: 2px solid #75a9dc; }
+
+    .section-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 25px;
+      text-transform: uppercase;
+    }
+
+    .section-header p {
+      margin: 5px 0 0;
+      color: #888;
+      font-size: 10px;
+    }
+
+    .refresh-button {
+      padding: 10px 13px;
+      background: transparent;
+      color: var(--orange);
+      border: 1px solid #684020;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .filters {
+      padding: 18px 24px;
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 190px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filters input, .filters select {
+      height: 42px;
+      font-size: 11px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      text-align: left;
+    }
+
+    th {
+      padding: 14px 18px;
+      color: #777;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: #151515;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 16px 18px;
+      border-top: 1px solid #292929;
+      font-size: 11px;
+      color: #ccc;
+      vertical-align: middle;
+    }
+
+    td strong {
+      display: block;
+      color: white;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    td small {
+      display: block;
+      color: #777;
+      font-size: 9px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 8px;
+      font-size: 9px;
+      font-weight: 800;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .status.pending {
+      color: var(--yellow);
+      background: #352b18;
+    }
+
+    .status.approved, .status.paid {
+      color: var(--green);
+      background: #19301d;
+    }
+
+    .status.rejected, .status.unpaid {
+      color: var(--red);
+      background: #351c1c;
+    }
+
+    .status.neutral {
+      color: #bbb;
+      background: #292929;
+    }
+
+    .table-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: #888;
+      font-size: 11px;
+    }
+
+    .table-state.error { color: var(--red); }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 22px;
+      color: #777;
+      font-size: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dashboard-footer {
+      padding: 20px 0;
+      color: #555;
       font-size: 9px;
       letter-spacing: 1px;
     }
 
-    @media (max-width: 480px) {
-      .login-card { padding: 25px; }
-      .brand h1 { font-size: 46px; }
+    @media (max-width: 1050px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .layout { grid-template-columns: 190px minmax(0, 1fr); }
+      .main { padding: 25px; }
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 0 18px; height: 65px; }
+      .top-logo { font-size: 27px; }
+      .admin-identity { display: none; }
+      .layout { display: block; }
+      .sidebar {
+        display: flex;
+        gap: 7px;
+        padding: 10px;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .side-label { display: none; }
+      .nav-item {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 12px;
+        font-size: 10px;
+      }
+      .main { padding: 22px 14px; }
+      .page-heading h1 { font-size: 36px; }
+      .stats-grid { gap: 9px; }
+      .stat-card { padding: 15px; }
+      .stat-value { font-size: 33px; }
+      .stat-label { font-size: 8px; }
+      .filters { grid-template-columns: 1fr; padding: 14px; }
+      .section-header { padding: 17px 14px; }
+      .section-header h2 { font-size: 22px; }
+      .top-right { gap: 8px; }
+      .logout-button { padding: 10px; font-size: 9px; }
+    }
+
+    @media (max-width: 380px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-value { font-size: 29px; }
     }
   </style>
 </head>
 
 <body>
-  <main class="admin-container">
 
-    <header class="brand">
-      <h1>ATHLOR<span>.</span></h1>
-      <p>ADMINISTRATION PORTAL</p>
+  <!-- LOGIN -->
+  <section id="loginScreen">
+    <main class="login-container">
+
+      <header class="brand">
+        <h1>ATHLOR<span>.</span></h1>
+        <p>ADMINISTRATION PORTAL</p>
+      </header>
+
+      <section class="login-card">
+        <span class="eyebrow">CONTROL CENTER / 01</span>
+        <h2>ACCESO<br>ADMINISTRATIVO</h2>
+
+        <p class="description">
+          Ingresa con tu cuenta autorizada para administrar
+          el Reto ATHLOR 90 Días.
+        </p>
+
+        <form id="adminLoginForm">
+          <div class="field">
+            <label for="adminEmail">CORREO ELECTRÓNICO</label>
+            <input
+              type="email"
+              id="adminEmail"
+              autocomplete="username"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="adminPassword">CONTRASEÑA</label>
+            <input
+              type="password"
+              id="adminPassword"
+              autocomplete="current-password"
+              required>
+          </div>
+
+          <button class="primary-button" type="submit" id="loginButton">
+            INICIAR SESIÓN ↗
+          </button>
+
+          <div id="loginMessage" class="message" role="status"></div>
+        </form>
+      </section>
+
+      <div class="dashboard-footer" style="text-align:center">
+        ATHLOR © 2026 · RETO 90 DÍAS
+      </div>
+
+    </main>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <header class="topbar">
+      <div class="top-logo">ATHLOR<span>.</span></div>
+
+      <div class="top-right">
+        <div class="admin-identity">
+          <strong id="adminName">Administrador</strong>
+          CONTROL CENTER
+        </div>
+
+        <button class="logout-button" id="logoutButton">
+          CERRAR SESIÓN ↗
+        </button>
+      </div>
     </header>
 
-    <section class="login-card">
-      <span class="eyebrow">CONTROL CENTER / 01</span>
-      <h2>ACCESO<br>ADMINISTRATIVO</h2>
+    <div class="layout">
 
-      <p class="description">
-        Ingresa con tu cuenta autorizada para administrar
-        el Reto ATHLOR 90 Días.
-      </p>
+      <aside class="sidebar">
+        <div class="side-label">ADMINISTRACIÓN</div>
+        <div class="nav-item active">
+          <span class="nav-number">01</span>
+          RESUMEN
+        </div>
+        <div class="nav-item">
+          <span class="nav-number">02</span>
+          PARTICIPANTES
+        </div>
+        <div class="nav-item">
+          <span class="nav-number">03</span>
+          ENTRENADORES
+        </div>
+        <div class="nav-item">
+          <span class="nav-number">04</span>
+          EVALUACIONES
+        </div>
+        <div class="nav-item">
+          <span class="nav-number">05</span>
+          SEGUIMIENTO
+        </div>
+      </aside>
 
-      <form id="adminLoginForm">
-        <div class="field">
-          <label for="adminEmail">CORREO ELECTRÓNICO</label>
-          <input
-            type="email"
-            id="adminEmail"
-            autocomplete="username"
-            placeholder="admin@athlor.com"
-            required>
+      <main class="main">
+
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">ATHLOR / CONTROL CENTER</span>
+            <h1>Dashboard</h1>
+            <p>Resumen general del Reto ATHLOR 90 Días.</p>
+          </div>
+
+          <div class="date-label" id="currentDate"></div>
         </div>
 
-        <div class="field">
-          <label for="adminPassword">CONTRASEÑA</label>
-          <input
-            type="password"
-            id="adminPassword"
-            autocomplete="current-password"
-            placeholder="Tu contraseña"
-            required>
-        </div>
+        <section class="stats-grid">
 
-        <button type="submit" id="loginButton">
-          INICIAR SESIÓN ↗
-        </button>
+          <article class="stat-card orange">
+            <div class="stat-label">Participantes registrados</div>
+            <div class="stat-value" id="totalParticipants">—</div>
+            <div class="stat-note">Solicitudes recibidas</div>
+          </article>
 
-        <div
-          id="loginMessage"
-          class="message"
-          role="status"
-          aria-live="polite">
-        </div>
-      </form>
-    </section>
+          <article class="stat-card yellow">
+            <div class="stat-label">Inscripciones pendientes</div>
+            <div class="stat-value" id="pendingRegistrations">—</div>
+            <div class="stat-note">Por revisar</div>
+          </article>
 
-    <footer class="footer">
-      ATHLOR © 2026 · RETO 90 DÍAS
-    </footer>
+          <article class="stat-card green">
+            <div class="stat-label">Pagos confirmados</div>
+            <div class="stat-value" id="paidRegistrations">—</div>
+            <div class="stat-note">Pagos registrados</div>
+          </article>
 
-  </main>
+          <article class="stat-card blue">
+            <div class="stat-label">Pagos pendientes</div>
+            <div class="stat-value" id="pendingPayments">—</div>
+            <div class="stat-note">Por confirmar</div>
+          </article>
+
+        </section>
+
+        <section class="section-card">
+
+          <header class="section-header">
+            <div>
+              <h2>Participantes</h2>
+              <p>Solicitudes de inscripción registradas en ATHLOR.</p>
+            </div>
+
+            <button class="refresh-button" id="refreshButton">
+              ↻ ACTUALIZAR
+            </button>
+          </header>
+
+          <div class="filters">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscar por nombre, correo o WhatsApp...">
+
+            <select id="statusFilter">
+              <option value="all">Todos los estados</option>
+              <option value="pending">Pendientes</option>
+              <option value="approved">Aprobados</option>
+              <option value="rejected">Rechazados</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Participante</th>
+                  <th>Contacto</th>
+                  <th>Edad</th>
+                  <th>Inscripción</th>
+                  <th>Pago</th>
+                  <th>Registro</th>
+                </tr>
+              </thead>
+
+              <tbody id="participantsTable">
+                <tr>
+                  <td colspan="6" class="table-state">
+                    Cargando participantes...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="table-footer">
+            <span id="resultsCount">0 participantes</span>
+            <span>ATHLOR · 90 DÍAS</span>
+          </footer>
+
+        </section>
+
+        <footer class="dashboard-footer">
+          ATHLOR ADMINISTRATION · PRIVATE CONTROL CENTER
+        </footer>
+
+      </main>
+    </div>
+  </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-config.js"></script>
 
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const form = document.getElementById("adminLoginForm");
-      const button = document.getElementById("loginButton");
-      const message = document.getElementById("loginMessage");
+    document.addEventListener("DOMContentLoaded", async () => {
+      const loginScreen = document.getElementById("loginScreen");
+      const dashboard = document.getElementById("dashboard");
+      const loginForm = document.getElementById("adminLoginForm");
+      const loginButton = document.getElementById("loginButton");
+      const loginMessage = document.getElementById("loginMessage");
 
       if (
         !window.supabase ||
         !window.ATHLOR_SUPABASE_URL ||
         !window.ATHLOR_SUPABASE_PUBLISHABLE_KEY
       ) {
-        message.textContent = "No fue posible inicializar la conexión.";
-        message.className = "message visible error";
+        loginMessage.textContent =
+          "No fue posible inicializar la conexión con Supabase.";
+        loginMessage.className = "message visible error";
         return;
       }
 
@@ -243,83 +770,313 @@
         window.ATHLOR_SUPABASE_PUBLISHABLE_KEY
       );
 
-      const showMessage = (text, type) => {
-        message.textContent = text;
-        message.className = "message visible " + type;
-      };
+      let participants = [];
 
-      form.addEventListener("submit", async (event) => {
+      function showLoginMessage(text, type = "error") {
+        loginMessage.textContent = text;
+        loginMessage.className = "message visible " + type;
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char]);
+      }
+
+      function statusLabel(value) {
+        const labels = {
+          pending: "Pendiente",
+          approved: "Aprobado",
+          rejected: "Rechazado",
+          paid: "Pagado",
+          unpaid: "Pendiente",
+          confirmed: "Confirmado"
+        };
+
+        return labels[value] || value || "Sin estado";
+      }
+
+      function registrationClass(value) {
+        if (value === "approved") return "approved";
+        if (value === "rejected") return "rejected";
+        if (value === "pending") return "pending";
+        return "neutral";
+      }
+
+      function paymentClass(value) {
+        if (["paid", "confirmed"].includes(value)) return "paid";
+        if (["pending", "unpaid"].includes(value)) return "unpaid";
+        return "neutral";
+      }
+
+      function formatDate(value) {
+        if (!value) return "—";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "—";
+
+        return date.toLocaleDateString("es-MX", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function updateStats() {
+        const total = participants.length;
+
+        const pending = participants.filter(
+          item => item.registration_status === "pending"
+        ).length;
+
+        const paid = participants.filter(
+          item => ["paid", "confirmed"].includes(item.payment_status)
+        ).length;
+
+        const unpaid = participants.filter(
+          item => ["pending", "unpaid"].includes(item.payment_status)
+        ).length;
+
+        document.getElementById("totalParticipants").textContent = total;
+        document.getElementById("pendingRegistrations").textContent = pending;
+        document.getElementById("paidRegistrations").textContent = paid;
+        document.getElementById("pendingPayments").textContent = unpaid;
+      }
+
+      function renderParticipants() {
+        const table = document.getElementById("participantsTable");
+        const search = document.getElementById("searchInput")
+          .value.trim().toLowerCase();
+
+        const status = document.getElementById("statusFilter").value;
+
+        const filtered = participants.filter(item => {
+          const searchable = [
+            item.full_name,
+            item.email,
+            item.whatsapp
+          ].join(" ").toLowerCase();
+
+          const matchesSearch = searchable.includes(search);
+
+          const matchesStatus =
+            status === "all" || item.registration_status === status;
+
+          return matchesSearch && matchesStatus;
+        });
+
+        document.getElementById("resultsCount").textContent =
+          filtered.length + " participantes";
+
+        if (!filtered.length) {
+          table.innerHTML = `
+            <tr>
+              <td colspan="6" class="table-state">
+                No se encontraron participantes.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        table.innerHTML = filtered.map(item => `
+          <tr>
+            <td>
+              <strong>${escapeHTML(item.full_name)}</strong>
+              <small>ID: ${escapeHTML(item.id)}</small>
+            </td>
+
+            <td>
+              <strong>${escapeHTML(item.email)}</strong>
+              <small>${escapeHTML(item.whatsapp)}</small>
+            </td>
+
+            <td>${escapeHTML(item.age ?? "—")}</td>
+
+            <td>
+              <span class="status ${registrationClass(item.registration_status)}">
+                ${escapeHTML(statusLabel(item.registration_status))}
+              </span>
+            </td>
+
+            <td>
+              <span class="status ${paymentClass(item.payment_status)}">
+                ${escapeHTML(statusLabel(item.payment_status))}
+              </span>
+            </td>
+
+            <td>${escapeHTML(formatDate(item.created_at))}</td>
+          </tr>
+        `).join("");
+      }
+
+      async function loadParticipants() {
+        const table = document.getElementById("participantsTable");
+
+        table.innerHTML = `
+          <tr>
+            <td colspan="6" class="table-state">
+              Cargando participantes...
+            </td>
+          </tr>
+        `;
+
+        const { data, error } = await client
+          .from("registration_requests")
+          .select(
+            "id, full_name, email, whatsapp, age, registration_status, payment_status, created_at"
+          )
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          console.error("ATHLOR PARTICIPANTS:", error);
+
+          table.innerHTML = `
+            <tr>
+              <td colspan="6" class="table-state error">
+                No fue posible cargar los participantes:
+                ${escapeHTML(error.message)}
+              </td>
+            </tr>
+          `;
+
+          return;
+        }
+
+        participants = data || [];
+
+        updateStats();
+        renderParticipants();
+      }
+
+      async function verifyAdmin(user) {
+        const { data: profile, error } = await client
+          .from("user_profiles")
+          .select("role, full_name")
+          .eq("auth_user_id", user.id)
+          .single();
+
+        if (error) {
+          console.error("ATHLOR PROFILE:", error);
+          throw new Error(
+            "No fue posible verificar el perfil: " + error.message
+          );
+        }
+
+        if (!profile || profile.role !== "admin") {
+          throw new Error(
+            "Esta cuenta no tiene permisos de administrador."
+          );
+        }
+
+        return profile;
+      }
+
+      async function openDashboard(user) {
+        const profile = await verifyAdmin(user);
+
+        document.getElementById("adminName").textContent =
+          profile.full_name || user.email || "Administrador";
+
+        loginScreen.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        document.getElementById("currentDate").textContent =
+          new Date().toLocaleDateString("es-MX", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+
+        await loadParticipants();
+      }
+
+      loginForm.addEventListener("submit", async event => {
         event.preventDefault();
 
-        button.disabled = true;
-        button.textContent = "VERIFICANDO...";
+        loginButton.disabled = true;
+        loginButton.textContent = "VERIFICANDO...";
+        loginMessage.className = "message";
 
-        message.className = "message";
-        message.textContent = "";
-
-        const email = document
-          .getElementById("adminEmail")
+        const email = document.getElementById("adminEmail")
           .value.trim();
 
-        const password = document
-          .getElementById("adminPassword")
+        const password = document.getElementById("adminPassword")
           .value;
 
         try {
-          const { data, error } =
-            await client.auth.signInWithPassword({
-              email,
-              password
-            });
+          const { data, error } = await client.auth.signInWithPassword({
+            email,
+            password
+          });
 
           if (error) throw error;
 
-          const { data: profile, error: profileError } =
-            await client
-              .from("user_profiles")
-              .select("role, full_name")
-              .eq("auth_user_id", data.user.id)
-              .single();
-
-         if (profileError) {
-  console.error("ERROR AL CONSULTAR PERFIL:", profileError);
-
-  await client.auth.signOut();
-
-  throw new Error(
-    "Error consultando perfil: " + profileError.message
-  );
-}
-
-if (!profile || profile.role !== "admin") {
-  console.error("PERFIL RECIBIDO:", profile);
-
-  await client.auth.signOut();
-
-  throw new Error(
-    "El usuario no tiene el rol de administrador."
-  );
-}
-
-          showMessage(
-            "Acceso autorizado. El panel administrativo se habilitará en el siguiente paso.",
-            "success"
-          );
+          await openDashboard(data.user);
 
         } catch (error) {
-          console.error("ATHLOR ADMIN:", error);
+          console.error("ATHLOR LOGIN:", error);
 
-          showMessage(
-            error.message || "No fue posible iniciar sesión.",
-            "error"
-          );
+          await client.auth.signOut();
+
+          showLoginMessage(error.message || "No fue posible iniciar sesión.");
 
         } finally {
-          button.disabled = false;
-          button.textContent = "INICIAR SESIÓN ↗";
+          loginButton.disabled = false;
+          loginButton.textContent = "INICIAR SESIÓN ↗";
         }
       });
+
+      document.getElementById("logoutButton").addEventListener(
+        "click",
+        async () => {
+          await client.auth.signOut();
+          participants = [];
+
+          dashboard.classList.add("hidden");
+          loginScreen.classList.remove("hidden");
+
+          loginForm.reset();
+          loginMessage.className = "message";
+        }
+      );
+
+      document.getElementById("refreshButton").addEventListener(
+        "click",
+        loadParticipants
+      );
+
+      document.getElementById("searchInput").addEventListener(
+        "input",
+        renderParticipants
+      );
+
+      document.getElementById("statusFilter").addEventListener(
+        "change",
+        renderParticipants
+      );
+
+      // Recuperar una sesión existente después de recargar la página.
+      try {
+        const { data, error } = await client.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+          await openDashboard(data.session.user);
+        }
+      } catch (error) {
+        console.error("ATHLOR SESSION:", error);
+        await client.auth.signOut();
+      }
     });
   </script>
+
 </body>
 </html>
