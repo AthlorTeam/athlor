@@ -1146,7 +1146,11 @@
   `;
 }
 
-function openParticipantDetail(item) {
+async function openParticipantDetail(item) {
+  const modal = document.getElementById("participantModal");
+  const filesContainer = document.getElementById("participantFiles");
+  const detailMessage = document.getElementById("detailMessage");
+
   document.getElementById("detailParticipantName").textContent =
     item.full_name || "Participante";
 
@@ -1168,7 +1172,8 @@ function openParticipantDetail(item) {
   document.getElementById("statusDetails").innerHTML = [
     detailItem("Inscripción", statusLabel(item.registration_status)),
     detailItem("Pago", statusLabel(item.payment_status)),
-    detailItem("Método de pago",
+    detailItem(
+      "Método de pago",
       item.payment_method === "transfer"
         ? "Transferencia bancaria"
         : item.payment_method === "mercadopago"
@@ -1179,6 +1184,15 @@ function openParticipantDetail(item) {
     detailItem("Pago revisado", formatDate(item.payment_reviewed_at))
   ].join("");
 
+  document.getElementById("participantActions").innerHTML = "";
+  detailMessage.className = "message";
+
+  filesContainer.innerHTML = `
+    <div class="table-state">Generando accesos seguros a los archivos...</div>
+  `;
+
+  modal.classList.remove("hidden");
+
   const fileLabels = [
     ["Fotografía frontal", item.photo_front_path],
     ["Fotografía de perfil", item.photo_side_path],
@@ -1186,20 +1200,67 @@ function openParticipantDetail(item) {
     ["Comprobante de pago", item.payment_proof_path]
   ];
 
-  document.getElementById("participantFiles").innerHTML =
-    fileLabels.map(([label, path]) => `
-      <div class="detail-file">
-        <strong>${escapeHTML(label)}</strong>
-        <span style="color:var(--muted);font-size:10px">
-          ${path ? "Archivo recibido" : "No disponible"}
-        </span>
-      </div>
-    `).join("");
+  const fileResults = await Promise.all(
+    fileLabels.map(async ([label, path]) => {
+      if (!path) {
+        return `
+          <div class="detail-file">
+            <strong>${escapeHTML(label)}</strong>
+            <span style="color:var(--muted);font-size:10px">
+              No disponible
+            </span>
+          </div>
+        `;
+      }
 
-  document.getElementById("participantActions").innerHTML = "";
-  document.getElementById("detailMessage").className = "message";
+      const { data, error } = await client
+        .storage
+        .from("progress-photos")
+        .createSignedUrl(path, 600);
 
-  document.getElementById("participantModal").classList.remove("hidden");
+      if (error || !data?.signedUrl) {
+        console.error("ATHLOR FILE ACCESS:", label, error);
+
+        return `
+          <div class="detail-file">
+            <strong>${escapeHTML(label)}</strong>
+            <span style="color:var(--red);font-size:10px">
+              No fue posible generar el acceso
+            </span>
+          </div>
+        `;
+      }
+
+      const url = escapeHTML(data.signedUrl);
+      const isImage = /\.(jpg|jpeg|png|webp)$/i.test(path);
+
+      return `
+        <div class="detail-file">
+          <strong>${escapeHTML(label)}</strong>
+
+          ${
+            isImage
+              ? `
+                <img
+                  src="${url}"
+                  alt="${escapeHTML(label)}"
+                  style="display:block;width:100%;height:190px;object-fit:contain;background:#101010;margin-bottom:12px">
+              `
+              : ""
+          }
+
+          <a
+            href="${url}"
+            target="_blank"
+            rel="noopener noreferrer">
+            ${isImage ? "ABRIR FOTOGRAFÍA ↗" : "ABRIR COMPROBANTE ↗"}
+          </a>
+        </div>
+      `;
+    })
+  );
+
+  filesContainer.innerHTML = fileResults.join("");
 }
       document.getElementById("closeParticipantModal")
   .addEventListener("click", () => {
