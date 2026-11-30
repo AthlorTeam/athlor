@@ -927,7 +927,29 @@
         `;
 
         const { data, error } = await client
-          .from("registration_requests")
+  .from("registration_requests")
+  .select(`
+    id,
+    full_name,
+    email,
+    whatsapp,
+    age,
+    birth_date,
+    weight,
+    height,
+    main_goal,
+    payment_method,
+    photo_front_path,
+    photo_side_path,
+    photo_back_path,
+    payment_proof_path,
+    registration_status,
+    payment_status,
+    payment_reviewed_at,
+    mypthub_status,
+    created_at
+  `)
+  .order("created_at", { ascending: false });
           .select(
             "id, full_name, email, whatsapp, age, registration_status, payment_status, created_at"
           )
