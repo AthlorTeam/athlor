@@ -537,6 +537,164 @@
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .stat-value { font-size: 29px; }
     }
+    /* PARTICIPANT DETAIL MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .85);
+  overflow-y: auto;
+}
+
+.modal-overlay.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.modal-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 9px 13px;
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.detail-section {
+  margin-bottom: 28px;
+}
+
+.detail-section h3 {
+  color: var(--orange);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.detail-item {
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.detail-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.detail-item strong {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.detail-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.detail-file {
+  padding: 15px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.detail-file strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+.detail-file a {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-actions button {
+  padding: 12px 16px;
+  border: 0;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.action-approve {
+  background: var(--green);
+  color: #101010;
+}
+
+.action-reject {
+  background: #6b2929;
+  color: white;
+}
+
+.action-neutral {
+  background: var(--panel2);
+  border: 1px solid var(--border) !important;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .detail-grid,
+  .detail-files {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+}
   </style>
 </head>
 
@@ -734,7 +892,53 @@
           </footer>
 
         </section>
+<!-- PARTICIPANT DETAIL MODAL -->
+<div id="participantModal" class="modal-overlay hidden">
+  <section class="modal-card">
 
+    <header class="modal-header">
+      <div>
+        <span class="eyebrow">ATHLOR / PARTICIPANT FILE</span>
+        <h2 id="detailParticipantName">Expediente</h2>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="closeParticipantModal">
+        CERRAR ✕
+      </button>
+    </header>
+
+    <div class="modal-body">
+
+      <section class="detail-section">
+        <h3>Información personal</h3>
+        <div class="detail-grid" id="personalDetails"></div>
+      </section>
+
+      <section class="detail-section">
+        <h3>Información física y objetivos</h3>
+        <div class="detail-grid" id="physicalDetails"></div>
+      </section>
+
+      <section class="detail-section">
+        <h3>Fotografías y comprobante</h3>
+        <div class="detail-files" id="participantFiles"></div>
+      </section>
+
+      <section class="detail-section">
+        <h3>Estado de inscripción</h3>
+        <div class="detail-grid" id="statusDetails"></div>
+      </section>
+
+      <div class="detail-actions" id="participantActions"></div>
+
+      <div id="detailMessage" class="message" role="status"></div>
+
+    </div>
+  </section>
+</div>
         <footer class="dashboard-footer">
           ATHLOR ADMINISTRATION · PRIVATE CONTROL CENTER
         </footer>
