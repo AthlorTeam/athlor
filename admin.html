@@ -1172,12 +1172,16 @@ async function updateParticipant(id, updates, successMessage) {
       participant => participant.id === id
     );
 
-    if (updatedParticipant) {
-      await openParticipantDetail(updatedParticipant);
-      const updatedMessage = document.getElementById("detailMessage");
-      updatedMessage.textContent = successMessage;
-      updatedMessage.className = "message visible success";
-    }
+   if (updatedParticipant) {
+  await openParticipantDetail(updatedParticipant);
+
+  document.getElementById("participantModal")
+    .classList.remove("hidden");
+
+  const updatedMessage = document.getElementById("detailMessage");
+  updatedMessage.textContent = successMessage;
+  updatedMessage.className = "message visible success";
+}
 
   } catch (error) {
     console.error("ATHLOR UPDATE:", error);
