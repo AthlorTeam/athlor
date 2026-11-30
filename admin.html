@@ -1286,7 +1286,7 @@ document.getElementById("participantModal")
           </tr>
         `;
 
-        const { data, error } = await window.athlorSupabase
+        const { data, error } = await client
   .from("registration_requests")
   .select(`
     id,
