@@ -213,7 +213,61 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ==========================================
+  // ATHLOR - SCROLL REVEAL
+  // ==========================================
 
+  const revealElements = document.querySelectorAll(
+    ".section-header, .pillar-card, .program-card, " +
+    ".team-card, .prize-card, .date-item, " +
+    ".tracking-list article, .app-logo-card, " +
+    ".transformation-placeholder, .registration-card, " +
+    ".faq-list details"
+  );
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (prefersReducedMotion) {
+    revealElements.forEach(element => {
+      element.classList.add("is-visible");
+    });
+  } else {
+    revealElements.forEach((element, index) => {
+      element.classList.add("reveal");
+
+      // Pequeño retraso entre tarjetas consecutivas.
+      if (
+        element.matches(
+          ".pillar-card, .program-card, .team-card, .prize-card"
+        )
+      ) {
+        element.classList.add(
+          `reveal-delay-${(index % 3) + 1}`
+        );
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+  }
   // ==========================================
   // FAQ: ONLY ONE OPEN AT A TIME
   // ==========================================
