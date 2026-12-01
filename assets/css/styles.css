@@ -1984,3 +1984,80 @@ select:focus-visible {
     transition: none;
   }
 }
+/* ==========================================
+   ATHLOR - GLOBAL READABILITY UPGRADE
+========================================== */
+
+/* Textos descriptivos generales */
+.section-heading > p,
+.intro-copy p,
+.pillar-card p,
+.program-card li,
+.program-note,
+.team-info p,
+.prize-criteria p,
+.tracking-list p,
+.app-copy > p,
+.app-steps > div,
+.disclaimer,
+.faq-list details p,
+.registration-grid > div > p,
+.form-privacy,
+.form-group > small,
+.registration-footnote {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Listas y contenidos de tarjetas */
+.program-card li {
+  margin-bottom: 13px;
+  color: #d0d0d0;
+}
+
+.pillar-card p,
+.team-info p,
+.tracking-list p,
+.faq-list details p {
+  color: #c8c8c8;
+}
+
+/* Texto de seguimiento */
+.tracking-list p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Pasos de MyPTHub */
+.app-steps > div {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* FAQ */
+.faq-list details p {
+  padding-top: 8px;
+}
+
+/* Adaptación móvil */
+@media (max-width: 768px) {
+  .section-heading > p,
+  .intro-copy p,
+  .pillar-card p,
+  .program-card li,
+  .program-note,
+  .team-info p,
+  .prize-criteria p,
+  .tracking-list p,
+  .app-copy > p,
+  .app-steps > div,
+  .disclaimer,
+  .faq-list details p,
+  .registration-grid > div > p,
+  .form-privacy,
+  .form-group > small,
+  .registration-footnote {
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+}
