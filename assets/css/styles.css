@@ -1711,3 +1711,223 @@ button {
     min-height: 320px;
   }
 }
+
+/* ==========================================
+   ATHLOR - PREMIUM MICROINTERACTIONS
+========================================== */
+
+/* Transiciones globales */
+a,
+button,
+.pillar-card,
+.program-card,
+.team-card,
+.prize-card,
+.app-logo-card,
+.transformation-placeholder,
+.registration-card,
+.date-item,
+.tracking-list article,
+.faq-list details {
+  transition:
+    transform .28s ease,
+    border-color .28s ease,
+    background-color .28s ease,
+    box-shadow .28s ease,
+    color .28s ease,
+    opacity .28s ease;
+}
+
+/* Navegación: subrayado animado */
+.navigation a:not(.nav-cta) {
+  position: relative;
+}
+
+.navigation a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s ease;
+}
+
+.navigation a:not(.nav-cta):hover::after,
+.navigation a:not(.nav-cta):focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Botones: elevación y feedback */
+.button,
+.nav-cta,
+.app-download-links a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .22s ease,
+    background .22s ease,
+    border-color .22s ease,
+    color .22s ease,
+    box-shadow .22s ease;
+}
+
+.button:hover,
+.nav-cta:hover,
+.app-download-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(240,120,25,.18);
+}
+
+.button:active,
+.nav-cta:active,
+.app-download-links a:active {
+  transform: translateY(1px) scale(.98);
+  box-shadow: none;
+}
+
+/* Brillo sutil en botones principales */
+.button-orange:hover {
+  box-shadow:
+    0 0 0 1px rgba(255,150,62,.25),
+    0 8px 28px rgba(240,120,25,.25);
+}
+
+/* Tarjetas: interacción premium */
+.pillar-card:hover,
+.program-card:hover,
+.team-card:hover,
+.prize-card:hover,
+.app-logo-card:hover,
+.transformation-placeholder:hover {
+  transform: translateY(-6px);
+  border-color: rgba(240,120,25,.65);
+  box-shadow: 0 14px 35px rgba(0,0,0,.25);
+}
+
+/* Imágenes del equipo */
+.team-photo img {
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+.team-card:hover .team-photo img {
+  transform: scale(1.045);
+}
+
+/* Elementos de fechas */
+.date-item:hover {
+  background: rgba(240,120,25,.055);
+}
+
+.date-item:hover .date-icon {
+  transform: scale(1.12);
+}
+
+/* Seguimiento */
+.tracking-list article:hover {
+  padding-left: 12px;
+  border-bottom-color: var(--orange);
+}
+
+/* Enlaces de texto */
+.text-link,
+.footer-links a {
+  transition: color .2s ease;
+}
+
+.text-link:hover {
+  color: var(--orange-light);
+}
+
+.text-link span {
+  display: inline-block;
+  transition: transform .25s ease;
+}
+
+.text-link:hover span {
+  transform: translateX(6px);
+}
+
+/* FAQ: pregunta seleccionada */
+.faq-list details[open] {
+  border-bottom-color: var(--orange);
+}
+
+.faq-list summary {
+  transition: color .2s ease;
+}
+
+.faq-list summary:hover {
+  color: var(--orange-light);
+}
+
+/* Campos de formulario */
+.registration-form input,
+.registration-form textarea,
+.registration-form select {
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.registration-form input:focus,
+.registration-form textarea:focus,
+.registration-form select:focus {
+  border-color: var(--orange);
+  background: #191919;
+  box-shadow: 0 0 0 3px rgba(240,120,25,.13);
+}
+
+/* Foco accesible para teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* Menú móvil */
+.menu-toggle {
+  transition: transform .2s ease;
+}
+
+.menu-toggle:active {
+  transform: scale(.9);
+}
+
+/* Evitar efectos hover en dispositivos táctiles */
+@media (hover: none) {
+  .pillar-card:hover,
+  .program-card:hover,
+  .team-card:hover,
+  .prize-card:hover,
+  .app-logo-card:hover,
+  .transformation-placeholder:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .button:active,
+  .nav-cta:active {
+    transform: scale(.97);
+  }
+}
+
+/* Respetar preferencias de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
