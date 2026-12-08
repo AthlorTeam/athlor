@@ -213,76 +213,136 @@
       </div>
     </section>
 
-    <!-- EQUIPO -->
-    <section class="section team-section" id="equipo">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">03 / NUESTRO EQUIPO</span>
-          <h2>PERSONAS DETRÁS<br>DEL PROCESO<span class="orange-dot">.</span></h2>
-          <p>Un equipo con responsabilidades y especialidades complementarias.</p>
-        </div>
+    
+<!-- EQUIPO -->
+<section class="section team-section" id="equipo">
+  <div class="container">
 
-        <div class="team-grid">
+    <div class="section-heading">
+      <span class="section-kicker">03 / NUESTRO EQUIPO</span>
+      <h2>PERSONAS DETRÁS<br>DEL PROCESO<span class="orange-dot">.</span></h2>
+      <p>Un equipo con responsabilidades y especialidades complementarias.</p>
+    </div>
 
-          <article class="team-card">
-            <div class="team-photo">
-              <img src="assets/images/team/ian.jpg" alt="Ian Bermejo"
-                   onerror="this.parentElement.classList.add('photo-pending');this.remove()">
-              <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
-              <span class="team-number">01</span>
-            </div>
-            <div class="team-info">
-              <span class="team-role">DIRECCIÓN GENERAL</span>
-              <h3>IAN BERMEJO</h3>
-              <p>Dirección y coordinación del proyecto, supervisión de inscripciones, bloques, coaches y operación general.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <div class="team-photo">
-              <img src="assets/images/team/wicho.jpg" alt="Wicho"
-                   onerror="this.parentElement.classList.add('photo-pending');this.remove()">
-              <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
-              <span class="team-number">02</span>
-            </div>
-            <div class="team-info">
-              <span class="team-role">SOPORTE OPERATIVO Y NUTRICIONAL</span>
-              <h3>WICHO</h3>
-              <p>Asistente de nutrición de Chris. Apoya a Santiago si se satura y brinda soporte para dudas y orientación de participantes.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <div class="team-photo">
-              <img src="assets/images/team/santiago.jpg" alt="Santiago"
-                   onerror="this.parentElement.classList.add('photo-pending');this.remove()">
-              <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
-              <span class="team-number">03</span>
-            </div>
-            <div class="team-info">
-              <span class="team-role">COACH</span>
-              <h3>SANTIAGO</h3>
-              <p>Enfoque principal en pérdida de grasa y atletas híbridos.</p>
-            </div>
-          </article>
-
-          <article class="team-card">
-            <div class="team-photo">
-              <img src="assets/images/team/chris.jpg" alt="Chris"
-                   onerror="this.parentElement.classList.add('photo-pending');this.remove()">
-              <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
-              <span class="team-number">04</span>
-            </div>
-            <div class="team-info">
-              <span class="team-role">COACH</span>
-              <h3>CHRIS</h3>
-              <p>Enfoque principal en recomposición corporal y desarrollo muscular.</p>
-            </div>
-          </article>
-
-        </div>
+    <!-- FOTO GRUPAL -->
+    <div class="team-group-photo">
+      <img
+        src="assets/images/team/coaches-group.jpg"
+        alt="Equipo de coaches ATHLOR"
+        loading="lazy"
+      >
+      <div class="team-group-overlay">
+        <span>EL EQUIPO DETRÁS DE ATHLOR</span>
+        <h3>JUNTOS POR TU<br>MEJOR VERSIÓN.</h3>
       </div>
-    </section>
+    </div>
+
+    <!-- COACHES INDIVIDUALES -->
+    <div class="team-grid">
+
+      <!-- IAN -->
+      <details class="team-card">
+        <summary class="team-photo">
+          <img
+            src="assets/images/team/ian.jpg"
+            alt="Ian Bermejo"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('photo-pending');this.remove()"
+          >
+          <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
+          <span class="team-number">01</span>
+          <span class="team-photo-label">
+            <strong>IAN BERMEJO</strong>
+            <small>DIRECCIÓN GENERAL</small>
+            <span class="team-discover">VER PERFIL +</span>
+          </span>
+        </summary>
+        <div class="team-info">
+          <span class="team-role">DIRECCIÓN GENERAL</span>
+          <h3>IAN BERMEJO</h3>
+          <p>Dirección y coordinación del proyecto, supervisión de inscripciones, bloques, coaches y operación general.</p>
+          <span class="team-close">CERRAR PERFIL −</span>
+        </div>
+      </details>
+
+      <!-- WICHO -->
+      <details class="team-card">
+        <summary class="team-photo">
+          <img
+            src="assets/images/team/wicho.jpg"
+            alt="Wicho"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('photo-pending');this.remove()"
+          >
+          <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
+          <span class="team-number">02</span>
+          <span class="team-photo-label">
+            <strong>WICHO</strong>
+            <small>SOPORTE OPERATIVO Y NUTRICIONAL</small>
+            <span class="team-discover">VER PERFIL +</span>
+          </span>
+        </summary>
+        <div class="team-info">
+          <span class="team-role">SOPORTE OPERATIVO Y NUTRICIONAL</span>
+          <h3>WICHO</h3>
+          <p>Asistente de nutrición de Chris. Apoya a Santiago si se satura y brinda soporte para dudas y orientación de participantes.</p>
+          <span class="team-close">CERRAR PERFIL −</span>
+        </div>
+      </details>
+
+      <!-- SANTIAGO -->
+      <details class="team-card">
+        <summary class="team-photo">
+          <img
+            src="assets/images/team/santiago.jpg"
+            alt="Santiago"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('photo-pending');this.remove()"
+          >
+          <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
+          <span class="team-number">03</span>
+          <span class="team-photo-label">
+            <strong>SANTIAGO</strong>
+            <small>COACH</small>
+            <span class="team-discover">VER PERFIL +</span>
+          </span>
+        </summary>
+        <div class="team-info">
+          <span class="team-role">COACH</span>
+          <h3>SANTIAGO</h3>
+          <p>Enfoque principal en pérdida de grasa y atletas híbridos.</p>
+          <span class="team-close">CERRAR PERFIL −</span>
+        </div>
+      </details>
+
+      <!-- CHRIS -->
+      <details class="team-card">
+        <summary class="team-photo">
+          <img
+            src="assets/images/team/chris.jpg"
+            alt="Chris"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('photo-pending');this.remove()"
+          >
+          <span class="photo-placeholder">FOTOGRAFÍA<br>PENDIENTE</span>
+          <span class="team-number">04</span>
+          <span class="team-photo-label">
+            <strong>CHRIS</strong>
+            <small>COACH</small>
+            <span class="team-discover">VER PERFIL +</span>
+          </span>
+        </summary>
+        <div class="team-info">
+          <span class="team-role">COACH</span>
+          <h3>CHRIS</h3>
+          <p>Enfoque principal en recomposición corporal y desarrollo muscular.</p>
+          <span class="team-close">CERRAR PERFIL −</span>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
 
     <!-- PREMIOS -->
     <section class="section prizes-section" id="premios">
