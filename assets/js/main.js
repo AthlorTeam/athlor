@@ -313,3 +313,27 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("ATHLOR | Reto 90 Días - Web inicial cargada.");
 
 });
+
+/* TEAM INTERACTIVE CARDS */
+
+const teamCards = document.querySelectorAll(".team-card");
+
+teamCards.forEach((card) => {
+  const closeButton = card.querySelector(".team-close");
+
+  card.addEventListener("toggle", () => {
+    if (!card.open) return;
+
+    teamCards.forEach((otherCard) => {
+      if (otherCard !== card && otherCard.open) {
+        otherCard.open = false;
+      }
+    });
+  });
+
+  closeButton?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    card.open = false;
+  });
+});
