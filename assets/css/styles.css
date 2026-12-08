@@ -2113,3 +2113,317 @@ select:focus-visible {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* =========================================
+   ATHLOR - TEAM INTERACTIVE CARDS
+========================================= */
+
+/* FOTO GRUPAL */
+
+.team-group-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  margin-bottom: 42px;
+  background: #1a1a1a;
+  border: 1px solid var(--border);
+}
+
+.team-group-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.team-group-photo:hover img {
+  transform: scale(1.04);
+}
+
+.team-group-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 38px;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.88),
+    rgba(0, 0, 0, 0.05) 75%
+  );
+}
+
+.team-group-overlay > span {
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.team-group-overlay h3 {
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 0.95;
+  margin: 10px 0 0;
+}
+
+/* GRID */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+/* TARJETAS */
+
+.team-card {
+  position: relative;
+  min-width: 0;
+  background: #171717;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.team-card:hover,
+.team-card[open] {
+  border-color: var(--orange);
+  transform: translateY(-5px);
+}
+
+/* FOTOGRAFÍA */
+
+.team-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  cursor: pointer;
+  list-style: none;
+  background: #222;
+}
+
+.team-photo::-webkit-details-marker {
+  display: none;
+}
+
+.team-photo::marker {
+  content: "";
+}
+
+.team-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.team-card:hover .team-photo img {
+  transform: scale(1.07);
+  filter: brightness(0.72);
+}
+
+/* DEGRADADO Y TEXTO */
+
+.team-photo::after {
+  content: "";
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.9)
+  );
+  pointer-events: none;
+}
+
+.team-photo-label {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 12px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #fff;
+}
+
+.team-photo-label strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.team-photo-label small {
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.team-discover {
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+}
+
+.team-card:hover .team-discover,
+.team-card[open] .team-discover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* NÚMERO */
+
+.team-number {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* INFORMACIÓN EXPANDIDA */
+
+.team-info {
+  padding: 22px;
+  animation: teamInfoIn 0.35s ease both;
+}
+
+.team-info .team-role {
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.team-info h3 {
+  margin: 8px 0 12px;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+}
+
+.team-info p {
+  margin: 0;
+  color: #c4c4c4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.team-close {
+  display: block;
+  margin-top: 18px;
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+@keyframes teamInfoIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-group-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .team-group-photo {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 25px;
+  }
+
+  .team-group-overlay {
+    padding: 20px;
+  }
+
+  .team-photo-label {
+    left: 12px;
+    bottom: 14px;
+  }
+
+  .team-photo-label strong {
+    font-size: 21px;
+  }
+
+  .team-photo-label small {
+    font-size: 8px;
+  }
+
+  .team-number {
+    top: 10px;
+    right: 10px;
+    font-size: 16px;
+  }
+
+  .team-info {
+    padding: 14px;
+  }
+
+  .team-info h3 {
+    font-size: 23px;
+  }
+
+  .team-info p {
+    font-size: 13px;
+  }
+
+  .team-discover {
+    opacity: 1;
+    transform: none;
+    font-size: 9px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .team-photo img,
+  .team-group-photo img,
+  .team-discover {
+    transition: none;
+  }
+
+  .team-info {
+    animation: none;
+  }
+}
