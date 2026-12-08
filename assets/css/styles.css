@@ -2427,3 +2427,69 @@ select:focus-visible {
     animation: none;
   }
 }
+
+/* TEAM EXPANSION ANIMATION */
+
+.team-card {
+  transition: border-color 0.3s ease;
+  transform: none;
+}
+
+.team-card:hover,
+.team-card[open] {
+  transform: none;
+}
+
+.team-info {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 22px;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.4s ease,
+    opacity 0.3s ease,
+    padding 0.4s ease;
+  animation: none;
+}
+
+.team-card[open] .team-info {
+  grid-template-rows: 1fr;
+  padding: 22px;
+  opacity: 1;
+}
+
+.team-info > * {
+  min-height: 0;
+}
+
+.team-close {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.team-close:hover {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .team-info {
+    padding: 0 14px;
+  }
+
+  .team-card[open] .team-info {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-info {
+    transition: none;
+  }
+}
