@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101010">
   <meta name="description" content="ATHLOR presenta Reto 90 Días. Transforma tu físico con estructura, nutrición, entrenamiento y seguimiento.">
-  <title>ATHLOR | Reto 90 Días</title>
+  <title>ATHLOR X90 | Reto 90 Días</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
   <div class="announcement">
     <span>ATHLOR PRESENTA</span>
     <span class="announcement-separator">/</span>
-    RETO 90 DÍAS · EDICIÓN 2027
+    ATHLOR X90 · EDICIÓN 2027
   </div>
 
   <header class="header" id="top">
@@ -587,7 +587,7 @@
           <span class="section-kicker">08 / TU SIGUIENTE PASO</span>
           <h2>EL CAMBIO<br>COMIENZA CON<br>UNA DECISIÓN<span class="orange-dot">.</span></h2>
           <p>
-            Inscríbete al Reto ATHLOR 90 Días y comienza un proceso
+            Inscríbete al ATHLOR X90 y comienza un proceso
             estructurado de transformación.
           </p>
         </div>
@@ -762,31 +762,84 @@
       required>
   </div>
 
-  <h3>03 / MÉTODO DE PAGO</h3>
+  
+<h3>03 / MÉTODO DE PAGO</h3>
 
-  <div class="form-group">
-    <label for="registrationPaymentMethod">¿CÓMO REALIZARÁS TU PAGO? *</label>
-    <select
-      id="registrationPaymentMethod"
-      name="payment_method"
-      required>
-      <option value="">Selecciona una opción</option>
-      <option value="transfer">Transferencia bancaria</option>
-      <option value="mercadopago">Mercado Pago (tarjeta)</option>
-    </select>
+<div class="form-group">
+  <label for="registrationPaymentMethod">¿CÓMO REALIZARÁS TU PAGO? *</label>
+  <select
+    id="registrationPaymentMethod"
+    name="payment_method"
+    required>
+    <option value="">Selecciona una opción</option>
+    <option value="transfer">Transferencia bancaria</option>
+    <option value="mercadopago">Mercado Pago (tarjeta)</option>
+  </select>
+</div>
+
+<!-- DATOS DE TRANSFERENCIA -->
+<div id="paymentTransferDetails" class="payment-instructions" hidden>
+  <span class="payment-instructions-label">PAGO 01 / TRANSFERENCIA</span>
+  <h4>TRANSFERENCIA BANCARIA</h4>
+
+  <div class="payment-data-row">
+    <span>Banco</span>
+    <strong>BBVA</strong>
+  </div>
+
+  <div class="payment-data-row">
+    <span>Titular</span>
+    <strong>Ian Bermejo</strong>
+  </div>
+
+  <div class="payment-clabe">
+    <span>CLABE INTERBANCARIA</span>
+    <strong id="paymentClabe">012680004901006339</strong>
+
+    <button
+      type="button"
+      class="button button-outline payment-copy-button"
+      id="copyClabeButton">
+      COPIAR CLABE <span>↗</span>
+    </button>
+
+    <small id="copyClabeMessage" role="status" aria-live="polite"></small>
   </div>
 
   <p class="form-privacy">
-    Recomendamos realizar tu pago mediante transferencia bancaria,
-    ya que nos permite validar tu inscripción y agilizar tu alta
-    en MyPTHub.
+    Realiza la transferencia por $4,500 MXN y conserva tu comprobante
+    para adjuntarlo al formulario.
+  </p>
+</div>
+
+<!-- MERCADO PAGO -->
+<div id="paymentMercadoPagoDetails" class="payment-instructions" hidden>
+  <span class="payment-instructions-label">PAGO 02 / MERCADO PAGO</span>
+  <h4>PAGA CON TARJETA</h4>
+
+  <p>
+    Realiza tu pago de inscripción de $4,500 MXN mediante el enlace
+    de Mercado Pago.
   </p>
 
+  <a
+    href="https://mpago.la/2v98jvs"
+    class="button button-orange button-full"
+    target="_blank"
+    rel="noopener noreferrer">
+    IR A MERCADO PAGO <span>↗</span>
+  </a>
+
   <p class="form-privacy">
-    ¿Prefieres pagar con tarjeta? También podrás hacerlo mediante
-    Mercado Pago. Los datos bancarios y el enlace de pago estarán
-    disponibles aquí una vez que se configuren.
+    Al finalizar el pago, regresa a esta página y adjunta tu comprobante.
   </p>
+</div>
+
+<p class="form-privacy">
+  Tu inscripción quedará pendiente de validación hasta que el equipo
+  ATHLOR confirme tus datos y el comprobante de pago.
+</p>
+
 
   <div class="form-group">
     <label for="registrationPaymentProof">COMPROBANTE DE PAGO *</label>
@@ -892,7 +945,7 @@
     <!-- CTA FINAL -->
     <section class="final-cta">
       <div class="container">
-        <span class="section-kicker">ATHLOR / RETO 90 DÍAS</span>
+        <span class="section-kicker">ATHLOR / X90</span>
         <h2>90 DÍAS.<br><span>TODO COMIENZA CONTIGO.</span></h2>
         <a href="#inscripcion" class="button button-orange">
           QUIERO PARTICIPAR <span>↗</span>
@@ -920,7 +973,7 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 ATHLOR. TODOS LOS DERECHOS RESERVADOS.</span>
-      <span>RETO 90 DÍAS · EDICIÓN 2027</span>
+      <span>ATHLOR X90 · EDICIÓN 2027</span>
     </div>
     <div class="container footer-legal">
       <span>Términos y condiciones · Privacidad · Uso de imagen · Cancelaciones y reembolsos</span>
