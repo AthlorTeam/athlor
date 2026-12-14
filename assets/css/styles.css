@@ -2618,3 +2618,105 @@ select:focus-visible {
     font-size: 8px;
   }
 }
+
+/* ATHLOR X90 - PAYMENT INSTRUCTIONS */
+
+.payment-instructions[hidden] {
+  display: none !important;
+}
+
+.payment-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0;
+  padding: 22px;
+  background: #191919;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  animation: paymentReveal 0.3s ease both;
+}
+
+.payment-instructions-label {
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.payment-instructions h4 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+}
+
+.payment-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.payment-data-row span,
+.payment-clabe > span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.payment-data-row strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+.payment-clabe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-clabe > strong {
+  color: #fff;
+  font-size: clamp(19px, 4vw, 25px);
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.payment-copy-button {
+  width: fit-content;
+  min-height: 42px;
+}
+
+#copyClabeMessage {
+  color: var(--orange);
+  font-size: 12px;
+}
+
+.payment-instructions > p {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@keyframes paymentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .payment-instructions {
+    padding: 16px;
+  }
+
+  .payment-data-row {
+    align-items: flex-start;
+  }
+}
