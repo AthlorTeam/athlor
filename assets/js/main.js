@@ -337,3 +337,63 @@ teamCards.forEach((card) => {
     card.open = false;
   });
 });
+
+/* ATHLOR X90 - PAYMENT METHOD INTERACTION */
+
+const paymentMethodSelect = document.getElementById(
+  "registrationPaymentMethod"
+);
+
+const transferDetails = document.getElementById(
+  "paymentTransferDetails"
+);
+
+const mercadoPagoDetails = document.getElementById(
+  "paymentMercadoPagoDetails"
+);
+
+function updatePaymentDetails() {
+  if (!paymentMethodSelect) return;
+
+  const selectedMethod = paymentMethodSelect.value;
+
+  if (transferDetails) {
+    transferDetails.hidden = selectedMethod !== "transfer";
+  }
+
+  if (mercadoPagoDetails) {
+    mercadoPagoDetails.hidden = selectedMethod !== "mercadopago";
+  }
+}
+
+paymentMethodSelect?.addEventListener(
+  "change",
+  updatePaymentDetails
+);
+
+updatePaymentDetails();
+
+/* COPIAR CLABE */
+
+const copyClabeButton = document.getElementById("copyClabeButton");
+const paymentClabe = document.getElementById("paymentClabe");
+const copyClabeMessage = document.getElementById("copyClabeMessage");
+
+copyClabeButton?.addEventListener("click", async () => {
+  const clabe = paymentClabe?.textContent.trim();
+
+  if (!clabe) return;
+
+  try {
+    await navigator.clipboard.writeText(clabe);
+
+    if (copyClabeMessage) {
+      copyClabeMessage.textContent = "CLABE copiada correctamente.";
+    }
+  } catch (error) {
+    if (copyClabeMessage) {
+      copyClabeMessage.textContent =
+        "No se pudo copiar. Selecciona la CLABE manualmente.";
+    }
+  }
+});
