@@ -338,6 +338,7 @@ teamCards.forEach((card) => {
   });
 });
 
+
 /* ATHLOR X90 - PAYMENT METHOD INTERACTION */
 
 const paymentMethodSelect = document.getElementById(
@@ -359,19 +360,25 @@ function updatePaymentDetails() {
 
   if (transferDetails) {
     transferDetails.hidden = selectedMethod !== "transfer";
+    transferDetails.setAttribute(
+      "aria-hidden",
+      String(selectedMethod !== "transfer")
+    );
   }
 
   if (mercadoPagoDetails) {
     mercadoPagoDetails.hidden = selectedMethod !== "mercadopago";
+    mercadoPagoDetails.setAttribute(
+      "aria-hidden",
+      String(selectedMethod !== "mercadopago")
+    );
   }
 }
 
-paymentMethodSelect?.addEventListener(
-  "change",
-  updatePaymentDetails
-);
-
-updatePaymentDetails();
+if (paymentMethodSelect) {
+  paymentMethodSelect.addEventListener("change", updatePaymentDetails);
+  updatePaymentDetails();
+}
 
 /* COPIAR CLABE */
 
