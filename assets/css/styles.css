@@ -2720,3 +2720,39 @@ select:focus-visible {
     align-items: flex-start;
   }
 }
+
+/* FIX: PAYMENT DETAILS ON MOBILE */
+
+#paymentTransferDetails[hidden],
+#paymentMercadoPagoDetails[hidden] {
+  display: none !important;
+}
+
+#paymentTransferDetails:not([hidden]),
+#paymentMercadoPagoDetails:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  #paymentTransferDetails:not([hidden]),
+  #paymentMercadoPagoDetails:not([hidden]) {
+    display: flex !important;
+    padding: 16px;
+    margin: 15px 0;
+  }
+
+  .payment-instructions p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .payment-instructions a {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+}
